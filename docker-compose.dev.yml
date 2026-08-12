@@ -1,0 +1,102 @@
+# Opt-in dev overlay for the root docker-compose.yml. NOT auto-loaded.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+#
+# Swaps the BE web service to `runserver` (Django StatReloader) and the FE
+# service to `next dev` (Fast Refresh), and bind-mounts the source so file
+# saves on the host propagate into the containers without a rebuild.
+#
+# Why not `docker-compose.override.yml` (auto-loaded)? The LAN deploy on this
+# host currently runs bare `docker compose up`; an auto-loaded override would
+# silently switch production into runserver mode. Keep the override opt-in so
+# `docker compose up` stays production-shaped, exactly as today.
+#
+# Tracked under issue #4.
+#
+# MEDIA: dev uses its OWN media root, ./data/media-dev. Production media lives
+# on the 1 TB volume at /mnt/data/vezilka/media (see the host-path table in
+# CLAUDE.md) and dev must never write into it - a dev run would otherwise mix
+# test uploads into live donations. Deliberately NOT parameterised through
+# .env: this host's .env holds production values, so a shared variable would
+# hand the dev stack the production media path.
+
+services:
+  backend:
+    command: ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+    environment:
+      DJANGO_ENV: development
+      DEBUG: "1"
+      OCR_RECOGNITION_BACKEND: ${DEV_OCR_RECOGNITION_BACKEND:-tesseract}
+    volumes:
+      - ./vezilka-be:/app
+      - ./data/media-dev:/app/media
+      - ./data/static:/app/staticfiles
+
+  # The root stack has separate workers; bind-mount the backend into all of
+  # them so task code changes are live in dev. The old override targeted a
+  # nonexistent "celery" service and silently created an unusable extra
+  # service instead of overriding celery-ocr.
+  celery-ocr:
+    environment:
+      OCR_RECOGNITION_BACKEND: ${DEV_OCR_RECOGNITION_BACKEND:-tesseract}
+    volumes:
+      - ./vezilka-be:/app
+      - ./data/media-dev:/app/media
+
+  celery-default:
+    volumes:
+      - ./vezilka-be:/app
+      - ./data/media-dev:/app/media
+
+  celery-beat:
+    volumes:
+      - ./vezilka-be:/app
+      - ./data/celery-beat:/var/lib/celery
+
+  frontend:
+    build:
+      context: ./vezilka-fe
+      dockerfile: Dockerfile
+      # The builder stage has npm + node_modules + source - exactly what
+      # `next dev` needs. The runner stage only has the standalone bundle.
+      target: builder
+      args:
+        NEXT_PUBLIC_OCR_ENABLED: ${DEV_NEXT_PUBLIC_OCR_ENABLED:-true}
+        NEXT_PUBLIC_CHECK_TEXT_ENABLED: ${DEV_NEXT_PUBLIC_CHECK_TEXT_ENABLED:-false}
+        NEXT_PUBLIC_ENABLE_ENGLISH_UI: ${NEXT_PUBLIC_ENABLE_ENGLISH_UI:-false}
+    command: ["npm", "run", "dev"]
+    # NEXT_PUBLIC_* are inlined into the bundle by `next build` at IMAGE-BUILD
+    # time using the build-args declared in the root compose. In dev,
+    # `next dev` re-reads them from process.env at runtime - so they MUST be
+    # re-passed here, otherwise the dev runtime sees empty values even if
+    # they're set on the host (#208). Mirrors the build-args in
+    # docker-compose.yml:108-116.
+    environment:
+      NEXT_PUBLIC_API_URL: ""
+      NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${NEXT_PUBLIC_GOOGLE_CLIENT_ID:-}
+      NEXT_PUBLIC_FACEBOOK_APP_ID: ${NEXT_PUBLIC_FACEBOOK_APP_ID:-}
+      NEXT_PUBLIC_RECAPTCHA_SITE_KEY: ${NEXT_PUBLIC_RECAPTCHA_SITE_KEY:-}
+      # Dev-only default. Production compose still defaults this flag to false.
+      NEXT_PUBLIC_OCR_ENABLED: ${DEV_NEXT_PUBLIC_OCR_ENABLED:-true}
+      NEXT_PUBLIC_CHECK_TEXT_ENABLED: ${DEV_NEXT_PUBLIC_CHECK_TEXT_ENABLED:-false}
+      NEXT_PUBLIC_ENABLE_ENGLISH_UI: ${NEXT_PUBLIC_ENABLE_ENGLISH_UI:-false}
+      # Inotify doesn't propagate reliably across bind-mounts on every host;
+      # fall back to polling so Fast Refresh always fires.
+      WATCHPACK_POLLING: "true"
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - ./vezilka-fe:/app
+      # Anonymous volumes for the image's prebuilt node_modules + .next so a
+      # bare host directory (no `npm install` on the host) doesn't shadow them.
+      - /app/node_modules
+      - /app/.next
+
+  # nginx serves media straight off the mount, so it has to follow the dev
+  # backend to ./data/media-dev. Without this override the dev stack writes
+  # uploads to media-dev while nginx keeps serving PRODUCTION media - dev
+  # uploads 404 and live avatars leak into the dev UI. Compose merges volume
+  # lists by container path, so this replaces only the media entry; nginx.conf,
+  # static and the certbot mounts are inherited from the root compose file.
+  nginx:
+    volumes:
+      - ./data/media-dev:/var/www/media:ro

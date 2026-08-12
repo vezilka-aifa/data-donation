@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Runtime data & secrets
+data/
+*.db
+*.db-wal
+*.db-shm
+.env
+
+# OS / editor
+.DS_Store

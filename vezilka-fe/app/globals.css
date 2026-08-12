@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 25% 97%;
+    --foreground: 15 30% 12%;
+
+    --card: 30 20% 99%;
+    --card-foreground: 15 30% 12%;
+
+    --popover: 30 20% 99%;
+    --popover-foreground: 15 30% 12%;
+
+    --primary: 0 65% 38%;
+    --primary-foreground: 40 50% 96%;
+
+    --secondary: 30 15% 92%;
+    --secondary-foreground: 15 30% 18%;
+
+    --muted: 30 12% 94%;
+    --muted-foreground: 15 10% 46%;
+
+    --accent: 40 75% 52%;
+    --accent-foreground: 15 30% 12%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 15% 88%;
+    --input: 30 15% 88%;
+    --ring: 0 65% 38%;
+
+    --radius: 0.625rem;
+
+    --hero-gradient: linear-gradient(135deg, hsl(0, 65%, 38%) 0%, hsl(0, 55%, 28%) 50%, hsl(15, 30%, 12%) 100%);
+    --gold-gradient: linear-gradient(135deg, hsl(40, 75%, 52%) 0%, hsl(35, 80%, 45%) 100%);
+    --warm-overlay: linear-gradient(180deg, hsla(30, 25%, 97%, 0) 0%, hsla(30, 25%, 97%, 0.95) 100%);
+    --card-shadow: 0 1px 2px hsl(350 10% 12% / 0.04), 0 14px 34px -18px hsl(350 10% 12% / 0.12);
+    --card-shadow-hover: 0 2px 6px hsl(350 10% 12% / 0.05), 0 22px 50px -20px hsl(0 72% 45% / 0.22);
+  }
+
+  .dark {
+    --background: 15 20% 8%;
+    --foreground: 30 15% 92%;
+    --card: 15 18% 12%;
+    --card-foreground: 30 15% 92%;
+    --popover: 15 18% 12%;
+    --popover-foreground: 30 15% 92%;
+    --primary: 0 60% 50%;
+    --primary-foreground: 40 50% 96%;
+    --secondary: 15 15% 18%;
+    --secondary-foreground: 30 15% 92%;
+    --muted: 15 12% 18%;
+    --muted-foreground: 30 10% 60%;
+    --accent: 40 70% 50%;
+    --accent-foreground: 15 30% 12%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 15 12% 22%;
+    --input: 15 12% 22%;
+    --ring: 0 60% 50%;
+
+    --card-shadow: 0 1px 2px hsl(0 0% 0% / 0.4), 0 14px 34px -18px hsl(0 0% 0% / 0.55);
+    --card-shadow-hover: 0 2px 6px hsl(0 0% 0% / 0.4), 0 22px 50px -20px hsl(0 78% 58% / 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body), 'Skola Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display), 'Skola Sans Cn', 'Skola Sans', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .btn-hero {
+    @apply bg-primary text-primary-foreground px-8 py-4 text-lg font-semibold rounded-lg;
+    box-shadow: 0 4px 14px -3px hsl(0 65% 38% / 0.4);
+    transition: all 0.3s ease;
+  }
+  .btn-hero:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px -4px hsl(0 65% 38% / 0.5);
+  }
+
+  .btn-gold {
+    background: var(--gold-gradient);
+    @apply text-foreground px-8 py-4 text-lg font-semibold rounded-lg;
+    box-shadow: 0 4px 14px -3px hsl(40 75% 52% / 0.4);
+    transition: all 0.3s ease;
+  }
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px -4px hsl(40 75% 52% / 0.5);
+  }
+
+  /* Card primitive reused across ~40 surfaces (profile, auth forms, OCR,
+     donation flows, legal, leaderboard, tutorial...). One radius, soft tinted
+     shadow, a red hover edge. Restyling it here modernises every consumer. */
+  .card-heritage {
+    @apply bg-card border border-border p-6;
+    border-radius: var(--radius);
+    box-shadow: var(--card-shadow);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.3s ease;
+  }
+  .card-heritage:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-3px);
+    border-color: hsl(var(--primary) / 0.35);
+  }
+
+  .card-heritage-static {
+    @apply bg-card border border-border p-6;
+    border-radius: var(--radius);
+    box-shadow: var(--card-shadow);
+  }
+
+  .text-gradient-heritage {
+    background: var(--hero-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-gold {
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-card {
+    @apply bg-card rounded-xl border border-border p-6 text-center;
+    box-shadow: var(--card-shadow);
+  }
+
+  .section-divider {
+    @apply w-24 h-1 mx-auto rounded-full;
+    background: hsl(var(--primary));
+  }
+
+  /* Honeypot field wrapper for contact + bug-report forms (#189).
+     Off-screen positioning + zero hitbox; class name is generic so a
+     scraper can't grep for "honeypot". Pairs with a `tabindex="-1"` +
+     `autocomplete="off"` on the input and a benign field name like
+     "website". The submit handler short-circuits to a fake 201 when
+     the field is non-empty (server side: contact/views.py:42). */
+  .hpfield {
+    position: absolute;
+    left: -9999px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+  }
+}
+
+/* #178 - WCAG 2.1 §2.3.3 / accessibility: users with vestibular
+   sensitivities (motion sickness, balance disorders) can set their OS
+   to prefer reduced motion. Without this rule the HomePage stagger-in
+   cards, parallax hero, the BugReportWidget pop, and every Framer
+   Motion entrance animation in the app run unconditionally. We use the
+   CSS-layer kill-switch rather than threading `useReducedMotion()`
+   through every Framer Motion provider because (a) it covers Framer
+   Motion, CSS transitions, and any third-party animations in one rule
+   and (b) it's one line per launch instead of ~20 component edits.
+   `!important` is load-bearing here - Framer Motion sets inline
+   styles which otherwise outrank stylesheet rules. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,44 @@
+**/.git
+**/.github
+**/.gitignore
+**/.gitattributes
+**/.DS_Store
+
+**/.env
+**/.env.local
+**/.env.production
+**/.env.development
+
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/.venv
+**/venv
+**/env
+
+vezilka-fe/node_modules
+vezilka-fe/.next
+vezilka-fe/out
+vezilka-fe/.turbo
+
+vezilka-be/staticfiles
+vezilka-be/media
+vezilka-be/logs
+vezilka-be/db.sqlite3*
+
+**/*.md
+docs/
+plans/
+
+# Local Claude tooling. The .claude tree contains agent definitions, plan
+# files, and unredacted security-review reports - none of which should ship
+# into any image. Without this the BE Dockerfile's `COPY . /app/` (Dockerfile:49)
+# would happily bake them in. Per-issue #210.
+.claude/
+**/.claude/
+
+**/coverage
+**/.coverage

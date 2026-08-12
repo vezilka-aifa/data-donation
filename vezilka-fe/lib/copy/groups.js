@@ -1,0 +1,65 @@
+// Copy for the Групи profile area + the navbar notification bell. Strings only,
+// server-safe (no "use client"). See donations.js for conventions.
+
+export const groupsCopy = {
+  hubTitle: "Ваши групи",
+  empty: "Сè уште не сте член на ниту една група.",
+  create: "Создај група",
+  createPlaceholder: "Име на групата",
+  createSubmit: "Создај",
+  // Inline "join an existing group" search form.
+  join: "Зачлени се",
+  joinSearchPlaceholder: "Пребарај групи по име…",
+  joinPrompt: "Внеси име за да пребараш групи.",
+  joinSearching: "Се пребарува…",
+  joinEmpty: "Нема пронајдени групи.",
+  joinSubmit: "Зачлени се",
+  joining: "Се зачленува…",
+  alreadyMember: "Член",
+  back: "Назад кон групите",
+  members: "Членови",
+  membersCount: (n) => `${n} членови`,
+  pointsLabel: "Поени",
+  rank: (n) => `#${n}`,
+  tabs: { info: "Информации", donations: "Донации" },
+  roles: { owner: "Сопственик", member: "Член" },
+  changeAvatar: "Промени слика",
+  rename: "Преименувај",
+  renameSubmit: "Зачувај",
+  delete: "Избриши група",
+  deleteConfirm: "Дали сте сигурни? Групата ќе биде трајно избришана за сите членови.",
+  leave: "Напушти",
+  leaveConfirm: "Дали сакате да ја напуштите оваа група?",
+  kick: "Отстрани од групата",
+  kickConfirm: (username) => `Дали сакате да го отстраните „${username}“ од групата?`,
+  inviteHeading: "Покани член",
+  invitePlaceholder: "Корисничко име или е-пошта",
+  invite: "Покани",
+  inviteSuccess: "Поканата за зачленување е испратена до внесениот корисник.",
+  donationsAll: "Сите",
+  donationsEmpty: "Нема донации за прикажување.",
+  // Donation-view filters: one per member, one per modality.
+  filterMember: "Член",
+  filterModality: "Вид донација",
+  allMembers: "Сите членови",
+  allModalities: "Сите видови",
+  // Keys match the BE submission `_type`/`type` values. Labels mirror the
+  // leaderboard/profile donation-type wording.
+  modalities: {
+    audio: "Аудио",
+    handwritten: "Ракописи",
+    ocr: "Скенирани документи",
+    scanned_checks: "Корекции на скенирани документи",
+    raw_text: "Донирани дигитални текстови",
+  },
+  cancel: "Откажи",
+};
+
+export const notificationsCopy = {
+  ariaLabel: "Известувања",
+  title: "Известувања",
+  empty: "Немате нови известувања.",
+  inviteLine: (groupName) => `Поканети сте во групата „${groupName}“.`,
+  accept: "Прифати",
+  decline: "Одбиј",
+};

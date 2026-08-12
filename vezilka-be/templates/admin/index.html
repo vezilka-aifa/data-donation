@@ -1,0 +1,510 @@
+{% extends "unfold/layouts/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ vezilka_dashboard.title }}{% endblock %}
+
+{% block branding %}
+  <h1 class="font-display text-2xl">{{ vezilka_dashboard.title }}</h1>
+{% endblock %}
+
+{% block content %}
+{% with vd=vezilka_dashboard %}
+<div class="space-y-6 pb-12">
+
+  {# ── Period selector ─────────────────────────────────────────────── #}
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-2xl font-semibold text-font-important-light dark:text-font-important-dark"
+          style="font-family: var(--vezilka-font-display);">
+        {{ vd.title }}
+      </h1>
+      <p class="text-sm text-font-subtle-light dark:text-font-subtle-dark">
+        {% blocktrans with period=vd.period %}Window: {{ period }}{% endblocktrans %}
+        · {{ vd.total_users }} users · {{ vd.total_texts }} source texts
+      </p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      {% for key, label in vd.periods %}
+      <a href="?period={{ key }}"
+         class="px-3 py-1.5 text-sm rounded-default border transition
+                {% if key == vd.period %}
+                  bg-primary-600 text-white border-primary-600
+                {% else %}
+                  bg-white dark:bg-base-800 text-font-default-light dark:text-font-default-dark
+                  border-base-200 dark:border-base-700 hover:border-primary-400
+                {% endif %}">
+        {{ label }}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+
+  {# ── Platform totals strip ───────────────────────────────────────── #}
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+    {% include "admin/_vezilka_stat.html" with label=_("Users") value=vd.total_users sub=vd.new_users sub_label=_("new") icon="group" %}
+    {% include "admin/_vezilka_stat.html" with label=_("Source texts") value=vd.total_texts sub=vd.texts_available sub_label=_("available") icon="menu_book" %}
+    {% include "admin/_vezilka_stat.html" with label=_("Handwritten") value=vd.total_handwritten icon="edit_note" %}
+    {% include "admin/_vezilka_stat.html" with label=_("Audio") value=vd.total_audio icon="mic" %}
+    {% include "admin/_vezilka_stat.html" with label=_("OCR") value=vd.total_ocr icon="document_scanner" %}
+    {% include "admin/_vezilka_stat.html" with label=_("Characters") value=vd.total_characters icon="abc" %}
+  </div>
+
+  {# ── Secondary totals: newer features ────────────────────────────── #}
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+    {% include "admin/_vezilka_stat.html" with label=_("Raw text") value=vd.total_raw_text icon="note_stack" %}
+    {% include "admin/_vezilka_stat.html" with label=_("Scanned checks") value=vd.total_scanned_checks icon="fact_check" %}
+    {% include "admin/_vezilka_stat.html" with label=_("Reviews") value=vd.total_reviews icon="reviews" %}
+    {% include "admin/_vezilka_stat.html" with label=_("Groups") value=vd.total_groups icon="groups" %}
+    {% include "admin/_vezilka_stat.html" with label=_("Organizations") value=vd.total_organizations icon="corporate_fare" %}
+    {% include "admin/_vezilka_stat.html" with label=_("Onboarded") value=vd.onboarding_rate suffix="%" sub=vd.onboarded_users sub_label=_("users") icon="task_alt" %}
+  </div>
+
+  {# ── Widget 1: Review queue counters ─────────────────────────────── #}
+  <section>
+    <h2 class="text-sm font-semibold uppercase tracking-wide text-font-subtle-light dark:text-font-subtle-dark mb-3">
+      {% trans "Review queue" %}
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <a href="/admin/donations/handwrittensubmission/?status__exact=pending"
+         class="vezilka-card flex flex-col gap-1 p-5 rounded-default bg-white dark:bg-base-800 border border-base-200 dark:border-base-700">
+        <div class="flex items-center justify-between">
+          <span class="material-symbols-outlined text-primary-600">edit_note</span>
+          <span class="text-xs uppercase font-semibold text-font-subtle-light dark:text-font-subtle-dark">
+            {% trans "Pending handwritten" %}
+          </span>
+        </div>
+        <div class="text-4xl font-semibold text-font-important-light dark:text-font-important-dark">
+          {{ vd.review_queue.handwritten }}
+        </div>
+        <div class="text-xs text-font-subtle-light dark:text-font-subtle-dark">
+          {% trans "Click to review →" %}
+        </div>
+      </a>
+      <a href="/admin/donations/audiosubmission/?status__exact=pending"
+         class="vezilka-card flex flex-col gap-1 p-5 rounded-default bg-white dark:bg-base-800 border border-base-200 dark:border-base-700">
+        <div class="flex items-center justify-between">
+          <span class="material-symbols-outlined text-primary-600">mic</span>
+          <span class="text-xs uppercase font-semibold text-font-subtle-light dark:text-font-subtle-dark">
+            {% trans "Pending audio" %}
+          </span>
+        </div>
+        <div class="text-4xl font-semibold text-font-important-light dark:text-font-important-dark">
+          {{ vd.review_queue.audio }}
+        </div>
+        <div class="text-xs text-font-subtle-light dark:text-font-subtle-dark">
+          {% trans "Click to review →" %}
+        </div>
+      </a>
+      <a href="/admin/donations/ocrsubmission/?status__in=completed,edited"
+         class="vezilka-card flex flex-col gap-1 p-5 rounded-default bg-white dark:bg-base-800 border border-base-200 dark:border-base-700">
+        <div class="flex items-center justify-between">
+          <span class="material-symbols-outlined text-primary-600">document_scanner</span>
+          <span class="text-xs uppercase font-semibold text-font-subtle-light dark:text-font-subtle-dark">
+            {% trans "OCR awaiting email" %}
+          </span>
+        </div>
+        <div class="text-4xl font-semibold text-font-important-light dark:text-font-important-dark">
+          {{ vd.review_queue.ocr }}
+        </div>
+        <div class="text-xs text-font-subtle-light dark:text-font-subtle-dark">
+          {% trans "Completion email not yet sent" %}
+        </div>
+      </a>
+    </div>
+  </section>
+
+  {# ── Submissions over time + user signups ────────────────────────── #}
+  <section class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+    <div class="vezilka-card p-5 rounded-default bg-white dark:bg-base-800 border border-base-200 dark:border-base-700">
+      <h2 class="text-base font-semibold mb-3">{% trans "Submissions over time" %}</h2>
+      <canvas id="submissionsChart" height="120"></canvas>
+    </div>
+    <div class="vezilka-card p-5 rounded-default bg-white dark:bg-base-800 border border-base-200 dark:border-base-700">
+      <h2 class="text-base font-semibold mb-3">{% trans "New users" %}</h2>
+      <canvas id="usersChart" height="120"></canvas>
+    </div>
+  </section>
+
+  {# ── Widget 2 + 4: dialect distribution + text pool ──────────────── #}
+  <section class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+    <div class="vezilka-card p-5 rounded-default bg-white dark:bg-base-800 border border-base-200 dark:border-base-700 xl:col-span-2">
+      <h2 class="text-base font-semibold mb-3">{% trans "Per-dialect distribution" %}</h2>
+      <p class="text-xs text-font-subtle-light dark:text-font-subtle-dark mb-3">
+        {% trans "Accepted submissions grouped by donor-asserted dialect (top 12 + other)." %}
+      </p>
+      <canvas id="dialectChart" height="200"></canvas>
+    </div>
+    <div class="vezilka-card p-5 rounded-default bg-white dark:bg-base-800 border border-base-200 dark:border-base-700">
+      <h2 class="text-base font-semibold mb-3">{% trans "Text pool health" %}</h2>
+      <canvas id="textPoolChart" height="160"></canvas>
+      {% if vd.stale_reservations %}
+      <div class="mt-4 p-3 rounded-default border border-primary-300 bg-primary-50 dark:bg-primary-900/30 dark:border-primary-700">
+        <div class="flex items-start gap-2">
+          <span class="material-symbols-outlined text-primary-600 vezilka-accent">warning</span>
+          <div class="flex-1">
+            <div class="font-semibold text-sm">
+              {% blocktrans count count=vd.stale_reservations %}
+                {{ count }} stale reservation
+              {% plural %}
+                {{ count }} stale reservations
+              {% endblocktrans %}
+            </div>
+            <div class="text-xs text-font-subtle-light dark:text-font-subtle-dark mb-2">
+              {% trans "Older than the configured TTL. Releasing returns them to the available pool." %}
+            </div>
+            <form method="post" action="{{ vd.release_stale_url }}">
+              {% csrf_token %}
+              <button type="submit"
+                      class="px-3 py-1.5 text-sm rounded-default bg-primary-600 text-white hover:bg-primary-700 transition">
+                {% trans "Release stale now" %}
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+      {% else %}
+      <div class="mt-4 text-xs text-font-subtle-light dark:text-font-subtle-dark">
+        {% trans "No stale reservations - pool is healthy." %}
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  {# ── Widget 3 + 5: top contributors + OCR health ─────────────────── #}
+  <section class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+    <div class="vezilka-card p-5 rounded-default bg-white dark:bg-base-800 border border-base-200 dark:border-base-700 xl:col-span-2">
+      <h2 class="text-base font-semibold mb-3 flex items-center gap-2">
+        <span class="material-symbols-outlined vezilka-accent">emoji_events</span>
+        {% trans "Top contributors" %}
+      </h2>
+      {% if vd.top_contributors %}
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="text-xs uppercase tracking-wide text-font-subtle-light dark:text-font-subtle-dark border-b border-base-200 dark:border-base-700">
+              <th class="text-left py-2 px-2">{% trans "#" %}</th>
+              <th class="text-left py-2 px-2">{% trans "Contributor" %}</th>
+              <th class="text-right py-2 px-2">{% trans "Audio" %}</th>
+              <th class="text-right py-2 px-2">{% trans "Handwritten" %}</th>
+              <th class="text-right py-2 px-2">{% trans "OCR" %}</th>
+              <th class="text-right py-2 px-2">{% trans "Total" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for c in vd.top_contributors %}
+            <tr class="border-b border-base-100 dark:border-base-700/50 hover:bg-base-50 dark:hover:bg-base-700/30">
+              <td class="py-2 px-2">
+                {% if forloop.counter == 1 %}
+                  <span class="vezilka-pill vezilka-accent-bg">{{ forloop.counter }}</span>
+                {% else %}
+                  <span class="text-font-subtle-light dark:text-font-subtle-dark">{{ forloop.counter }}</span>
+                {% endif %}
+              </td>
+              <td class="py-2 px-2">
+                <a href="{{ c.url }}" class="text-primary-600 hover:underline">{{ c.display_name }}</a>
+                <div class="text-xs text-font-subtle-light dark:text-font-subtle-dark">{{ c.email }}</div>
+              </td>
+              <td class="py-2 px-2 text-right tabular-nums">{{ c.audio }}</td>
+              <td class="py-2 px-2 text-right tabular-nums">{{ c.handwritten }}</td>
+              <td class="py-2 px-2 text-right tabular-nums">{{ c.ocr }}</td>
+              <td class="py-2 px-2 text-right font-semibold tabular-nums">{{ c.total }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="text-sm text-font-subtle-light dark:text-font-subtle-dark py-8 text-center">
+        {% trans "No contributors with points yet." %}
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="vezilka-card p-5 rounded-default bg-white dark:bg-base-800 border border-base-200 dark:border-base-700">
+      <h2 class="text-base font-semibold mb-3 flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary-600">monitoring</span>
+        {% trans "OCR pipeline health" %}
+      </h2>
+      <dl class="space-y-3 text-sm">
+        <div class="flex items-center justify-between">
+          <dt class="text-font-subtle-light dark:text-font-subtle-dark">{% trans "Processing now" %}</dt>
+          <dd class="font-semibold tabular-nums">{{ vd.ocr_health.processing }}</dd>
+        </div>
+        <div class="flex items-center justify-between">
+          <dt class="text-font-subtle-light dark:text-font-subtle-dark">{% trans "Failed (24h)" %}</dt>
+          <dd class="font-semibold tabular-nums {% if vd.ocr_health.failed_24h %}text-primary-600{% endif %}">
+            {{ vd.ocr_health.failed_24h }}
+          </dd>
+        </div>
+        <div class="flex items-center justify-between">
+          <dt class="text-font-subtle-light dark:text-font-subtle-dark">{% trans "Completed, no email" %}</dt>
+          <dd class="font-semibold tabular-nums">{{ vd.ocr_health.completed_no_email }}</dd>
+        </div>
+        <div class="flex items-center justify-between">
+          <dt class="text-font-subtle-light dark:text-font-subtle-dark">{% trans "Avg pages / submission" %}</dt>
+          <dd class="font-semibold tabular-nums">{{ vd.ocr_health.avg_pages }}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  {# ── Community review: pool + top reviewers ──────────────────────── #}
+  <section class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+    <div class="vezilka-card p-5 rounded-default bg-white dark:bg-base-800 border border-base-200 dark:border-base-700">
+      <h2 class="text-base font-semibold mb-3 flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary-600">rule</span>
+        {% trans "Community review pool" %}
+      </h2>
+      <p class="text-xs text-font-subtle-light dark:text-font-subtle-dark mb-3">
+        {% trans "Pending donations still open for community review (under the 10-review cap)." %}
+      </p>
+      <dl class="space-y-3 text-sm">
+        <div class="flex items-center justify-between">
+          <dt class="text-font-subtle-light dark:text-font-subtle-dark">{% trans "Audio" %}</dt>
+          <dd class="font-semibold tabular-nums">{{ vd.review_pool.audio }}</dd>
+        </div>
+        <div class="flex items-center justify-between">
+          <dt class="text-font-subtle-light dark:text-font-subtle-dark">{% trans "Handwritten" %}</dt>
+          <dd class="font-semibold tabular-nums">{{ vd.review_pool.handwritten }}</dd>
+        </div>
+        <div class="flex items-center justify-between">
+          <dt class="text-font-subtle-light dark:text-font-subtle-dark">{% trans "Raw text" %}</dt>
+          <dd class="font-semibold tabular-nums">{{ vd.review_pool.raw_text }}</dd>
+        </div>
+        <div class="flex items-center justify-between border-t border-base-200 dark:border-base-700 pt-2">
+          <dt class="font-medium">{% trans "Total awaiting reviews" %}</dt>
+          <dd class="font-semibold tabular-nums">{{ vd.review_pool.total }}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="vezilka-card p-5 rounded-default bg-white dark:bg-base-800 border border-base-200 dark:border-base-700 xl:col-span-2">
+      <h2 class="text-base font-semibold mb-3 flex items-center gap-2">
+        <span class="material-symbols-outlined vezilka-accent">reviews</span>
+        {% trans "Top reviewers" %}
+      </h2>
+      {% if vd.top_reviewers %}
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="text-xs uppercase tracking-wide text-font-subtle-light dark:text-font-subtle-dark border-b border-base-200 dark:border-base-700">
+              <th class="text-left py-2 px-2">{% trans "#" %}</th>
+              <th class="text-left py-2 px-2">{% trans "Reviewer" %}</th>
+              <th class="text-right py-2 px-2">{% trans "Review points" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in vd.top_reviewers %}
+            <tr class="border-b border-base-100 dark:border-base-700/50 hover:bg-base-50 dark:hover:bg-base-700/30">
+              <td class="py-2 px-2 text-font-subtle-light dark:text-font-subtle-dark">{{ forloop.counter }}</td>
+              <td class="py-2 px-2">
+                <a href="{{ r.url }}" class="text-primary-600 hover:underline">{{ r.display_name }}</a>
+                <div class="text-xs text-font-subtle-light dark:text-font-subtle-dark">{{ r.email }}</div>
+              </td>
+              <td class="py-2 px-2 text-right font-semibold tabular-nums">{{ r.review_points }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="text-sm text-font-subtle-light dark:text-font-subtle-dark py-8 text-center">
+        {% trans "No reviews yet." %}
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  {# ── Char throughput sparkline ───────────────────────────────────── #}
+  <section class="vezilka-card p-5 rounded-default bg-white dark:bg-base-800 border border-base-200 dark:border-base-700">
+    <div class="flex items-center justify-between mb-2">
+      <h2 class="text-base font-semibold">{% trans "Character throughput (30 days)" %}</h2>
+      <div class="text-2xl font-semibold tabular-nums">
+        {{ vd.total_characters|default:0 }} <span class="text-xs font-normal text-font-subtle-light dark:text-font-subtle-dark">{% trans "this period" %}</span>
+      </div>
+    </div>
+    <canvas id="sparklineChart" height="60"></canvas>
+  </section>
+
+  {# ── Widget 6: recent audit feed (permission-gated) ──────────────── #}
+  {% if vd.recent_audit %}
+  <section class="vezilka-card p-5 rounded-default bg-white dark:bg-base-800 border border-base-200 dark:border-base-700">
+    <h2 class="text-base font-semibold mb-3 flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary-600">policy</span>
+      {% trans "Recent audit activity" %}
+    </h2>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="text-xs uppercase tracking-wide text-font-subtle-light dark:text-font-subtle-dark border-b border-base-200 dark:border-base-700">
+            <th class="text-left py-2 px-2">{% trans "When" %}</th>
+            <th class="text-left py-2 px-2">{% trans "Category" %}</th>
+            <th class="text-left py-2 px-2">{% trans "Action" %}</th>
+            <th class="text-left py-2 px-2">{% trans "Actor" %}</th>
+            <th class="text-left py-2 px-2">{% trans "Target" %}</th>
+            <th class="text-left py-2 px-2">{% trans "Status" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for ev in vd.recent_audit %}
+          <tr class="border-b border-base-100 dark:border-base-700/50">
+            <td class="py-2 px-2 text-xs text-font-subtle-light dark:text-font-subtle-dark whitespace-nowrap">
+              {{ ev.created_at|date:"Y-m-d H:i:s" }}
+            </td>
+            <td class="py-2 px-2"><span class="vezilka-pill bg-base-100 dark:bg-base-700">{{ ev.category }}</span></td>
+            <td class="py-2 px-2 font-medium">{{ ev.action }}</td>
+            <td class="py-2 px-2 text-xs">{{ ev.actor_email_snapshot|default:"-" }}</td>
+            <td class="py-2 px-2 text-xs text-font-subtle-light dark:text-font-subtle-dark">{{ ev.target_repr|default:"-" }}</td>
+            <td class="py-2 px-2">
+              {% if ev.success %}
+                <span class="vezilka-pill" style="background:#d1fae5;color:#065f46;">{% trans "ok" %}</span>
+              {% else %}
+                <span class="vezilka-pill" style="background:#fee2e2;color:#991b1b;">{% trans "fail" %}</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  {% endif %}
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+<script>
+(function () {
+  const SUBMISSIONS = {{ vd.submissions_chart|safe }};
+  const USERS = {{ vd.user_chart|safe }};
+  const DIALECTS = {{ vd.dialect_chart|safe }};
+  const TEXT_POOL = {{ vd.text_pool_chart|safe }};
+  const SPARK = {{ vd.sparkline|safe }};
+
+  const isDark = () => document.documentElement.classList.contains("dark");
+  const baseFont = "'Source Sans 3', system-ui, sans-serif";
+  const gridColor = () => isDark() ? "rgba(232,225,213,0.08)" : "rgba(38,32,27,0.06)";
+  const fontColor = () => isDark() ? "rgba(232,225,213,0.78)" : "rgba(38,32,27,0.78)";
+
+  const tickStyle = () => ({ color: fontColor(), font: { family: baseFont } });
+
+  Chart.defaults.font.family = baseFont;
+  Chart.defaults.color = fontColor();
+
+  // Submissions over time - stacked bar (HW + Audio + OCR)
+  new Chart(document.getElementById("submissionsChart"), {
+    type: "bar",
+    data: {
+      labels: SUBMISSIONS.labels,
+      datasets: [
+        { label: "Handwritten", data: SUBMISSIONS.handwritten, backgroundColor: "rgba(160, 38, 38, 0.85)" },
+        { label: "Audio",       data: SUBMISSIONS.audio,       backgroundColor: "rgba(231, 168, 58, 0.85)" },
+        { label: "OCR",         data: SUBMISSIONS.ocr,         backgroundColor: "rgba(118, 108, 95, 0.6)"  },
+        { label: "Raw text",    data: SUBMISSIONS.raw_text,    backgroundColor: "rgba(70, 130, 120, 0.75)" },
+        { label: "Scanned",     data: SUBMISSIONS.scanned,     backgroundColor: "rgba(120, 90, 160, 0.7)"  },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: true,
+      plugins: { legend: { position: "bottom", labels: tickStyle() } },
+      scales: {
+        x: { stacked: true, ticks: tickStyle(), grid: { color: gridColor() } },
+        y: { stacked: true, beginAtZero: true, ticks: { precision: 0, ...tickStyle() }, grid: { color: gridColor() } },
+      },
+    },
+  });
+
+  // New users - line
+  new Chart(document.getElementById("usersChart"), {
+    type: "line",
+    data: {
+      labels: USERS.labels,
+      datasets: [{
+        label: "New users",
+        data: USERS.data,
+        borderColor: "rgba(160, 38, 38, 1)",
+        backgroundColor: "rgba(160, 38, 38, 0.12)",
+        fill: true, tension: 0.35, pointRadius: 3,
+      }],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: true,
+      plugins: { legend: { position: "bottom", labels: tickStyle() } },
+      scales: {
+        x: { ticks: tickStyle(), grid: { color: gridColor() } },
+        y: { beginAtZero: true, ticks: { precision: 0, ...tickStyle() }, grid: { color: gridColor() } },
+      },
+    },
+  });
+
+  // Dialect distribution - horizontal bar
+  if (DIALECTS.labels.length) {
+    new Chart(document.getElementById("dialectChart"), {
+      type: "bar",
+      data: {
+        labels: DIALECTS.labels,
+        datasets: [{
+          label: "Accepted submissions",
+          data: DIALECTS.data,
+          backgroundColor: "rgba(160, 38, 38, 0.78)",
+        }],
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true, maintainAspectRatio: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { beginAtZero: true, ticks: { precision: 0, ...tickStyle() }, grid: { color: gridColor() } },
+          y: { ticks: tickStyle(), grid: { color: "transparent" } },
+        },
+      },
+    });
+  }
+
+  // Text pool - doughnut
+  new Chart(document.getElementById("textPoolChart"), {
+    type: "doughnut",
+    data: {
+      labels: TEXT_POOL.labels,
+      datasets: [{
+        data: TEXT_POOL.data,
+        backgroundColor: [
+          "rgba(160, 38, 38, 0.85)",
+          "rgba(231, 168, 58, 0.85)",
+          "rgba(184, 53, 53, 0.55)",
+          "rgba(118, 108, 95, 0.55)",
+        ],
+        borderWidth: 0,
+      }],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: true,
+      cutout: "62%",
+      plugins: { legend: { position: "bottom", labels: tickStyle() } },
+    },
+  });
+
+  // Sparkline - last 30 days
+  new Chart(document.getElementById("sparklineChart"), {
+    type: "bar",
+    data: {
+      labels: SPARK.labels,
+      datasets: [{
+        data: SPARK.data,
+        backgroundColor: "rgba(160, 38, 38, 0.5)",
+        borderRadius: 2,
+      }],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: true,
+      plugins: { legend: { display: false }, tooltip: { displayColors: false } },
+      scales: {
+        x: { display: false },
+        y: { display: false, beginAtZero: true },
+      },
+    },
+  });
+})();
+</script>
+{% endwith %}
+{% endblock %}

@@ -1,0 +1,1311 @@
+[
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000001",
+    "fields": {
+      "character_length": 104,
+      "digital_text": "Македонскиот јазик е наш дом - нека се слуша и во дигиталната иднина. Твојот придонес е важен. (Текст 1)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000002",
+    "fields": {
+      "character_length": 86,
+      "digital_text": "Секој изговорен збор е мал дар за голема кауза. Благодариме што си дел од ова. (Текст 2)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000003",
+    "fields": {
+      "character_length": 92,
+      "digital_text": "Твојот глас ја носи приказната на нашите семејства, градови и планини. Заедно сме посилни. (Текст 3)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000004",
+    "fields": {
+      "character_length": 123,
+      "digital_text": "Со твојата снимка, идните генерации ќе го слушаат македонскиот јасно и природно. Секој глас значи повеќе од што мислиш. (Текст 4)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000005",
+    "fields": {
+      "character_length": 103,
+      "digital_text": "Јазикот е корен; кога го негуваме, расте целата култура. Ова е за нас и за оние што доаѓаат. (Текст 5)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000006",
+    "fields": {
+      "character_length": 94,
+      "digital_text": "Донирај неколку секунди и остави трага што останува. Нека се слуша македонскиот - јасно, гордо, современо. (Текст 6)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000007",
+    "fields": {
+      "character_length": 97,
+      "digital_text": "Кога зборуваме македонски, ја чуваме меморијата на народот. Гради се нешто што ќе трае. (Текст 7)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000008",
+    "fields": {
+      "character_length": 92,
+      "digital_text": "Да му дадеме на македонскиот место таму каде што се создава иднината. Тука започнува промената. (Текст 8)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000009",
+    "fields": {
+      "character_length": 88,
+      "digital_text": "Технологијата се учи од луѓето - помогни да учи на македонски. Секој збор е чекор напред. (Текст 9)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000010",
+    "fields": {
+      "character_length": 83,
+      "digital_text": "Еден глас денес, илјадници можности утре. Твојот глас е темелот. (Текст 10)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000011",
+    "fields": {
+      "character_length": 104,
+      "digital_text": "Македонскиот јазик е наш дом - нека се слуша и во дигиталната иднина. Твојот придонес е важен. (Текст 11)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000012",
+    "fields": {
+      "character_length": 86,
+      "digital_text": "Секој изговорен збор е мал дар за голема кауза. Благодариме што си дел од ова. (Текст 12)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000013",
+    "fields": {
+      "character_length": 92,
+      "digital_text": "Твојот глас ја носи приказната на нашите семејства, градови и планини. Заедно сме посилни. (Текст 13)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000014",
+    "fields": {
+      "character_length": 123,
+      "digital_text": "Со твојата снимка, идните генерации ќе го слушаат македонскиот јасно и природно. Секој глас значи повеќе од што мислиш. (Текст 14)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000015",
+    "fields": {
+      "character_length": 103,
+      "digital_text": "Јазикот е корен; кога го негуваме, расте целата култура. Ова е за нас и за оние што доаѓаат. (Текст 15)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000016",
+    "fields": {
+      "character_length": 94,
+      "digital_text": "Донирај неколку секунди и остави трага што останува. Нека се слуша македонскиот - јасно, гордо, современо. (Текст 16)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000017",
+    "fields": {
+      "character_length": 97,
+      "digital_text": "Кога зборуваме македонски, ја чуваме меморијата на народот. Гради се нешто што ќе трае. (Текст 17)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000018",
+    "fields": {
+      "character_length": 92,
+      "digital_text": "Да му дадеме на македонскиот место таму каде што се создава иднината. Тука започнува промената. (Текст 18)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000019",
+    "fields": {
+      "character_length": 88,
+      "digital_text": "Технологијата се учи од луѓето - помогни да учи на македонски. Секој збор е чекор напред. (Текст 19)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000020",
+    "fields": {
+      "character_length": 83,
+      "digital_text": "Еден глас денес, илјадници можности утре. Твојот глас е темелот. (Текст 20)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000021",
+    "fields": {
+      "character_length": 104,
+      "digital_text": "Македонскиот јазик е наш дом - нека се слуша и во дигиталната иднина. Твојот придонес е важен. (Текст 21)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000022",
+    "fields": {
+      "character_length": 86,
+      "digital_text": "Секој изговорен збор е мал дар за голема кауза. Благодариме што си дел од ова. (Текст 22)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000023",
+    "fields": {
+      "character_length": 92,
+      "digital_text": "Твојот глас ја носи приказната на нашите семејства, градови и планини. Заедно сме посилни. (Текст 23)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000024",
+    "fields": {
+      "character_length": 123,
+      "digital_text": "Со твојата снимка, идните генерации ќе го слушаат македонскиот јасно и природно. Секој глас значи повеќе од што мислиш. (Текст 24)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000025",
+    "fields": {
+      "character_length": 103,
+      "digital_text": "Јазикот е корен; кога го негуваме, расте целата култура. Ова е за нас и за оние што доаѓаат. (Текст 25)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000026",
+    "fields": {
+      "character_length": 94,
+      "digital_text": "Донирај неколку секунди и остави трага што останува. Нека се слуша македонскиот - јасно, гордо, современо. (Текст 26)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000027",
+    "fields": {
+      "character_length": 97,
+      "digital_text": "Кога зборуваме македонски, ја чуваме меморијата на народот. Гради се нешто што ќе трае. (Текст 27)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000028",
+    "fields": {
+      "character_length": 92,
+      "digital_text": "Да му дадеме на македонскиот место таму каде што се создава иднината. Тука започнува промената. (Текст 28)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000029",
+    "fields": {
+      "character_length": 88,
+      "digital_text": "Технологијата се учи од луѓето - помогни да учи на македонски. Секој збор е чекор напред. (Текст 29)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000030",
+    "fields": {
+      "character_length": 83,
+      "digital_text": "Еден глас денес, илјадници можности утре. Твојот глас е темелот. (Текст 30)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000031",
+    "fields": {
+      "character_length": 104,
+      "digital_text": "Македонскиот јазик е наш дом - нека се слуша и во дигиталната иднина. Твојот придонес е важен. (Текст 31)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000032",
+    "fields": {
+      "character_length": 86,
+      "digital_text": "Секој изговорен збор е мал дар за голема кауза. Благодариме што си дел од ова. (Текст 32)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000033",
+    "fields": {
+      "character_length": 92,
+      "digital_text": "Твојот глас ја носи приказната на нашите семејства, градови и планини. Заедно сме посилни. (Текст 33)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000034",
+    "fields": {
+      "character_length": 123,
+      "digital_text": "Со твојата снимка, идните генерации ќе го слушаат македонскиот јасно и природно. Секој глас значи повеќе од што мислиш. (Текст 34)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000035",
+    "fields": {
+      "character_length": 103,
+      "digital_text": "Јазикот е корен; кога го негуваме, расте целата култура. Ова е за нас и за оние што доаѓаат. (Текст 35)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000036",
+    "fields": {
+      "character_length": 94,
+      "digital_text": "Донирај неколку секунди и остави трага што останува. Нека се слуша македонскиот - јасно, гордо, современо. (Текст 36)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000037",
+    "fields": {
+      "character_length": 97,
+      "digital_text": "Кога зборуваме македонски, ја чуваме меморијата на народот. Гради се нешто што ќе трае. (Текст 37)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000038",
+    "fields": {
+      "character_length": 92,
+      "digital_text": "Да му дадеме на македонскиот место таму каде што се создава иднината. Тука започнува промената. (Текст 38)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000039",
+    "fields": {
+      "character_length": 88,
+      "digital_text": "Технологијата се учи од луѓето - помогни да учи на македонски. Секој збор е чекор напред. (Текст 39)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000040",
+    "fields": {
+      "character_length": 83,
+      "digital_text": "Еден глас денес, илјадници можности утре. Твојот глас е темелот. (Текст 40)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000041",
+    "fields": {
+      "character_length": 104,
+      "digital_text": "Македонскиот јазик е наш дом - нека се слуша и во дигиталната иднина. Твојот придонес е важен. (Текст 41)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000042",
+    "fields": {
+      "character_length": 86,
+      "digital_text": "Секој изговорен збор е мал дар за голема кауза. Благодариме што си дел од ова. (Текст 42)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000043",
+    "fields": {
+      "character_length": 92,
+      "digital_text": "Твојот глас ја носи приказната на нашите семејства, градови и планини. Заедно сме посилни. (Текст 43)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000044",
+    "fields": {
+      "character_length": 123,
+      "digital_text": "Со твојата снимка, идните генерации ќе го слушаат македонскиот јасно и природно. Секој глас значи повеќе од што мислиш. (Текст 44)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000045",
+    "fields": {
+      "character_length": 103,
+      "digital_text": "Јазикот е корен; кога го негуваме, расте целата култура. Ова е за нас и за оние што доаѓаат. (Текст 45)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000046",
+    "fields": {
+      "character_length": 94,
+      "digital_text": "Донирај неколку секунди и остави трага што останува. Нека се слуша македонскиот - јасно, гордо, современо. (Текст 46)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000047",
+    "fields": {
+      "character_length": 97,
+      "digital_text": "Кога зборуваме македонски, ја чуваме меморијата на народот. Гради се нешто што ќе трае. (Текст 47)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000048",
+    "fields": {
+      "character_length": 92,
+      "digital_text": "Да му дадеме на македонскиот место таму каде што се создава иднината. Тука започнува промената. (Текст 48)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000049",
+    "fields": {
+      "character_length": 88,
+      "digital_text": "Технологијата се учи од луѓето - помогни да учи на македонски. Секој збор е чекор напред. (Текст 49)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000050",
+    "fields": {
+      "character_length": 83,
+      "digital_text": "Еден глас денес, илјадници можности утре. Твојот глас е темелот. (Текст 50)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000051",
+    "fields": {
+      "character_length": 104,
+      "digital_text": "Македонскиот јазик е наш дом - нека се слуша и во дигиталната иднина. Твојот придонес е важен. (Текст 51)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000052",
+    "fields": {
+      "character_length": 86,
+      "digital_text": "Секој изговорен збор е мал дар за голема кауза. Благодариме што си дел од ова. (Текст 52)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000053",
+    "fields": {
+      "character_length": 92,
+      "digital_text": "Твојот глас ја носи приказната на нашите семејства, градови и планини. Заедно сме посилни. (Текст 53)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000054",
+    "fields": {
+      "character_length": 123,
+      "digital_text": "Со твојата снимка, идните генерации ќе го слушаат македонскиот јасно и природно. Секој глас значи повеќе од што мислиш. (Текст 54)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000055",
+    "fields": {
+      "character_length": 103,
+      "digital_text": "Јазикот е корен; кога го негуваме, расте целата култура. Ова е за нас и за оние што доаѓаат. (Текст 55)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000056",
+    "fields": {
+      "character_length": 94,
+      "digital_text": "Донирај неколку секунди и остави трага што останува. Нека се слуша македонскиот - јасно, гордо, современо. (Текст 56)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000057",
+    "fields": {
+      "character_length": 97,
+      "digital_text": "Кога зборуваме македонски, ја чуваме меморијата на народот. Гради се нешто што ќе трае. (Текст 57)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000058",
+    "fields": {
+      "character_length": 92,
+      "digital_text": "Да му дадеме на македонскиот место таму каде што се создава иднината. Тука започнува промената. (Текст 58)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000059",
+    "fields": {
+      "character_length": 88,
+      "digital_text": "Технологијата се учи од луѓето - помогни да учи на македонски. Секој збор е чекор напред. (Текст 59)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000060",
+    "fields": {
+      "character_length": 83,
+      "digital_text": "Еден глас денес, илјадници можности утре. Твојот глас е темелот. (Текст 60)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000061",
+    "fields": {
+      "character_length": 104,
+      "digital_text": "Македонскиот јазик е наш дом - нека се слуша и во дигиталната иднина. Твојот придонес е важен. (Текст 61)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000062",
+    "fields": {
+      "character_length": 86,
+      "digital_text": "Секој изговорен збор е мал дар за голема кауза. Благодариме што си дел од ова. (Текст 62)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000063",
+    "fields": {
+      "character_length": 92,
+      "digital_text": "Твојот глас ја носи приказната на нашите семејства, градови и планини. Заедно сме посилни. (Текст 63)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000064",
+    "fields": {
+      "character_length": 123,
+      "digital_text": "Со твојата снимка, идните генерации ќе го слушаат македонскиот јасно и природно. Секој глас значи повеќе од што мислиш. (Текст 64)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000065",
+    "fields": {
+      "character_length": 103,
+      "digital_text": "Јазикот е корен; кога го негуваме, расте целата култура. Ова е за нас и за оние што доаѓаат. (Текст 65)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000066",
+    "fields": {
+      "character_length": 94,
+      "digital_text": "Донирај неколку секунди и остави трага што останува. Нека се слуша македонскиот - јасно, гордо, современо. (Текст 66)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000067",
+    "fields": {
+      "character_length": 97,
+      "digital_text": "Кога зборуваме македонски, ја чуваме меморијата на народот. Гради се нешто што ќе трае. (Текст 67)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000068",
+    "fields": {
+      "character_length": 92,
+      "digital_text": "Да му дадеме на македонскиот место таму каде што се создава иднината. Тука започнува промената. (Текст 68)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000069",
+    "fields": {
+      "character_length": 88,
+      "digital_text": "Технологијата се учи од луѓето - помогни да учи на македонски. Секој збор е чекор напред. (Текст 69)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000070",
+    "fields": {
+      "character_length": 83,
+      "digital_text": "Еден глас денес, илјадници можности утре. Твојот глас е темелот. (Текст 70)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000071",
+    "fields": {
+      "character_length": 104,
+      "digital_text": "Македонскиот јазик е наш дом - нека се слуша и во дигиталната иднина. Твојот придонес е важен. (Текст 71)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000072",
+    "fields": {
+      "character_length": 86,
+      "digital_text": "Секој изговорен збор е мал дар за голема кауза. Благодариме што си дел од ова. (Текст 72)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000073",
+    "fields": {
+      "character_length": 92,
+      "digital_text": "Твојот глас ја носи приказната на нашите семејства, градови и планини. Заедно сме посилни. (Текст 73)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000074",
+    "fields": {
+      "character_length": 123,
+      "digital_text": "Со твојата снимка, идните генерации ќе го слушаат македонскиот јасно и природно. Секој глас значи повеќе од што мислиш. (Текст 74)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000075",
+    "fields": {
+      "character_length": 103,
+      "digital_text": "Јазикот е корен; кога го негуваме, расте целата култура. Ова е за нас и за оние што доаѓаат. (Текст 75)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000076",
+    "fields": {
+      "character_length": 94,
+      "digital_text": "Донирај неколку секунди и остави трага што останува. Нека се слуша македонскиот - јасно, гордо, современо. (Текст 76)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000077",
+    "fields": {
+      "character_length": 97,
+      "digital_text": "Кога зборуваме македонски, ја чуваме меморијата на народот. Гради се нешто што ќе трае. (Текст 77)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000078",
+    "fields": {
+      "character_length": 92,
+      "digital_text": "Да му дадеме на македонскиот место таму каде што се создава иднината. Тука започнува промената. (Текст 78)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000079",
+    "fields": {
+      "character_length": 88,
+      "digital_text": "Технологијата се учи од луѓето - помогни да учи на македонски. Секој збор е чекор напред. (Текст 79)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000080",
+    "fields": {
+      "character_length": 83,
+      "digital_text": "Еден глас денес, илјадници можности утре. Твојот глас е темелот. (Текст 80)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000081",
+    "fields": {
+      "character_length": 104,
+      "digital_text": "Македонскиот јазик е наш дом - нека се слуша и во дигиталната иднина. Твојот придонес е важен. (Текст 81)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000082",
+    "fields": {
+      "character_length": 86,
+      "digital_text": "Секој изговорен збор е мал дар за голема кауза. Благодариме што си дел од ова. (Текст 82)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000083",
+    "fields": {
+      "character_length": 92,
+      "digital_text": "Твојот глас ја носи приказната на нашите семејства, градови и планини. Заедно сме посилни. (Текст 83)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000084",
+    "fields": {
+      "character_length": 123,
+      "digital_text": "Со твојата снимка, идните генерации ќе го слушаат македонскиот јасно и природно. Секој глас значи повеќе од што мислиш. (Текст 84)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000085",
+    "fields": {
+      "character_length": 103,
+      "digital_text": "Јазикот е корен; кога го негуваме, расте целата култура. Ова е за нас и за оние што доаѓаат. (Текст 85)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000086",
+    "fields": {
+      "character_length": 94,
+      "digital_text": "Донирај неколку секунди и остави трага што останува. Нека се слуша македонскиот - јасно, гордо, современо. (Текст 86)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000087",
+    "fields": {
+      "character_length": 97,
+      "digital_text": "Кога зборуваме македонски, ја чуваме меморијата на народот. Гради се нешто што ќе трае. (Текст 87)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000088",
+    "fields": {
+      "character_length": 92,
+      "digital_text": "Да му дадеме на македонскиот место таму каде што се создава иднината. Тука започнува промената. (Текст 88)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000089",
+    "fields": {
+      "character_length": 88,
+      "digital_text": "Технологијата се учи од луѓето - помогни да учи на македонски. Секој збор е чекор напред. (Текст 89)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000090",
+    "fields": {
+      "character_length": 83,
+      "digital_text": "Еден глас денес, илјадници можности утре. Твојот глас е темелот. (Текст 90)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000091",
+    "fields": {
+      "character_length": 104,
+      "digital_text": "Македонскиот јазик е наш дом - нека се слуша и во дигиталната иднина. Твојот придонес е важен. (Текст 91)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000092",
+    "fields": {
+      "character_length": 86,
+      "digital_text": "Секој изговорен збор е мал дар за голема кауза. Благодариме што си дел од ова. (Текст 92)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000093",
+    "fields": {
+      "character_length": 92,
+      "digital_text": "Твојот глас ја носи приказната на нашите семејства, градови и планини. Заедно сме посилни. (Текст 93)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000094",
+    "fields": {
+      "character_length": 123,
+      "digital_text": "Со твојата снимка, идните генерации ќе го слушаат македонскиот јасно и природно. Секој глас значи повеќе од што мислиш. (Текст 94)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000095",
+    "fields": {
+      "character_length": 103,
+      "digital_text": "Јазикот е корен; кога го негуваме, расте целата култура. Ова е за нас и за оние што доаѓаат. (Текст 95)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000096",
+    "fields": {
+      "character_length": 94,
+      "digital_text": "Донирај неколку секунди и остави трага што останува. Нека се слуша македонскиот - јасно, гордо, современо. (Текст 96)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000097",
+    "fields": {
+      "character_length": 97,
+      "digital_text": "Кога зборуваме македонски, ја чуваме меморијата на народот. Гради се нешто што ќе трае. (Текст 97)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000098",
+    "fields": {
+      "character_length": 92,
+      "digital_text": "Да му дадеме на македонскиот место таму каде што се создава иднината. Тука започнува промената. (Текст 98)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000099",
+    "fields": {
+      "character_length": 88,
+      "digital_text": "Технологијата се учи од луѓето - помогни да учи на македонски. Секој збор е чекор напред. (Текст 99)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  },
+  {
+    "model": "donations.availabletext",
+    "pk": "10000000-0000-0000-0000-000000000100",
+    "fields": {
+      "character_length": 83,
+      "digital_text": "Еден глас денес, илјадници можности утре. Твојот глас е темелот. (Текст 100)",
+      "status": "available",
+      "reserved_by": null,
+      "reserved_at": null,
+      "created_at": "2026-02-26T12:00:00Z",
+      "updated_at": "2026-02-26T12:00:00Z"
+    }
+  }
+]

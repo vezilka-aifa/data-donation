@@ -1,0 +1,453 @@
+# Production-shaped Docker Compose for Vezilka.
+# Brings up: postgres, redis, Django (gunicorn), Celery worker, Next.js, nginx.
+# nginx is the only port published to the host (80) - every other container is
+# isolated on the internal compose network.
+#
+# Shared log driver cap (#200): cap each container's json-file driver at
+# 5 × 50 MiB rolling = 250 MiB max per service. Without this, gunicorn +
+# celery + nginx access logs fill /var/lib/docker/containers/* unbounded
+# and on a faculty VM the disk fills in days → postgres can't checkpoint
+# → site dies in a painful-to-recover way.
+#
+# Usage:
+#   1. cp .env.docker.example .env
+#   2. edit .env (set DB_PASSWORD, SECRET_KEY, ALLOWED_HOSTS, the FRONTEND_*
+#      URLs, RESEND_API_KEY if you have one)
+#   3. docker compose up -d --build
+#   4. docker compose exec backend python manage.py createsuperuser
+#
+# To update after a git pull:
+#   docker compose up -d --build
+#
+# Logs:    docker compose logs -f [service]
+# Stop:    docker compose down
+# Wipe DB: docker compose down -v   (DANGER: destroys postgres data + uploads)
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "50m"
+    max-file: "5"
+
+# #199 - per-service resource ceilings. The deploy VM has finite RAM
+# and an OCR/Tesseract pipeline that legitimately spikes; without
+# caps a malicious or merely-large PDF (see also #24, bucket 03) can
+# pin RAM, OOM-kill postgres, and the recovery costs minutes of
+# downtime. mem_limit + cpus apply to `docker compose up` (the form
+# the deploy actually uses); `deploy.resources` would only fire under
+# swarm. Postgres stays bounded so an upstream OOM doesn't take the
+# DB with it - the OOM-killer scoring favours older / larger processes
+# and postgres is both.
+#
+# Sized for the post-upgrade host (16 vCPU / 15 GiB / 38 GB disk). The
+# OCR worker is the headline consumer at 10g/10cpu/concurrency=10; a
+# smaller celery-default worker handles emails / prep / janitor so a
+# 25-min OCR job can't head-of-line block a password-reset email. Sum
+# of all mem_limits is ~14.6 GiB.
+
+services:
+  postgres:
+    image: postgres:17.9-alpine@sha256:c7526c0f6c3f30260a563d7bcf8ad778effac59a44f8ffa86678c35418338609
+    restart: unless-stopped
+    logging: *default-logging
+    # Bumped 2g → 5g with the 32 vCPU / 31 GiB host upgrade. The matching
+    # `command:` below sets shared_buffers=1280MB (~25% of the limit) and
+    # effective_cache_size=3GB so the DB actually uses the headroom as cache,
+    # and max_connections=150 covers the larger gunicorn (9 workers) + celery
+    # pool with CONN_MAX_AGE=600 persistent connections. shm_size lifts the
+    # default 64 MiB /dev/shm so parallel-query DSM segments have room.
+    mem_limit: 5g
+    cpus: 4.0
+    shm_size: 256m
+    command:
+      - postgres
+      - -c
+      - shared_buffers=1280MB
+      - -c
+      - effective_cache_size=3GB
+      - -c
+      - max_connections=150
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      # Bind-mount on the host so the database file lives at
+      # ./data/postgres on the VM. The data dir is chown'd to uid 999
+      # (the `postgres` user inside the official image) by the deploy script.
+      - ./data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - vezilka
+
+  redis:
+    image: redis:7.4.9-alpine@sha256:6ab0b6e7381779332f97b8ca76193e45b0756f38d4c0dcda72dbb3c32061ab99
+    restart: unless-stopped
+    logging: *default-logging
+    mem_limit: 768m
+    cpus: 1.0
+    # `maxmemory 200mb` leaves headroom under the 256m mem_limit for
+    # Redis's own overhead. `volatile-lru` (NOT allkeys-lru) is
+    # deliberate: only keys with an explicit TTL are evictable. Django
+    # cache entries set TTLs, but Celery broker task envelopes do NOT
+    # - under allkeys-lru an undelivered task could be evicted under
+    # memory pressure and silently lost. volatile-lru keeps the broker
+    # safe while cache keys rotate freely. Persistence stays on via
+    # the existing ./data/redis volume.
+    command:
+      - redis-server
+      - --maxmemory
+      - 512mb
+      - --maxmemory-policy
+      - volatile-lru
+    volumes:
+      - ./data/redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - vezilka
+
+  backend:
+    build:
+      context: ./vezilka-be
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    logging: *default-logging
+    # Bumped 1g → 2g for defense-in-depth against gunicorn worker
+    # bloat. With 3 sync workers each carrying ~50-100 MiB above
+    # baseline after a session of large JSONField parses (TOAST'd OCR
+    # status responses, OAuth state, leaderboard rollups), the
+    # 333 MiB-per-worker share hit the cgroup ceiling under spikes
+    # and the kernel OOM-killed workers mid-request → 502s on
+    # whatever endpoint the dying worker was handling. 2g gives
+    # ~666 MiB per worker which absorbs ordinary fragmentation
+    # without recycling. Pairs with --max-requests defense once that
+    # lands in the Dockerfile.
+    mem_limit: 4g
+    # Bumped from 1.5 → 3.0 - `OCRSubmitView` runs `build_pdf`
+    # (ReportLab + python-bidi per page, then a PyMuPDF merge) on the
+    # gunicorn worker as a synchronous CPU-bound block. With 3 gunicorn
+    # workers × 1.5 cpus cap, each worker effectively gets ~0.5 CPU,
+    # which roughly doubles submit latency vs uncapped. 3.0 cpus gives
+    # each worker its own core during a submit-storm and leaves
+    # headroom for the request-handling thread. Tune down if the host
+    # is genuinely small. Bumped 3.0 → 5.0 with the host upgrade to back
+    # the gunicorn worker bump (5 → 9, see vezilka-be/Dockerfile).
+    cpus: 5.0
+    env_file: .env
+    environment:
+      RUN_DJANGO_BOOTSTRAP: "1"  # this replica runs migrate + collectstatic
+      DB_HOST: postgres
+      DB_PORT: 5432
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+    volumes:
+      # MEDIA IS NOT UNDER ./data/ - it was relocated to the 1 TB volume
+      # (/dev/vdb) on 2026-06-22 because the 38 GB root disk was filling up.
+      # Everything else (static, postgres, redis, celery-beat) stayed on root.
+      # Mounted rw here + into celery-ocr/celery-default, ro into nginx.
+      # Authoritative host-path table: CLAUDE.md -> "Host paths".
+      # The dev overlay uses a SEPARATE ./data/media-dev on purpose.
+      - /mnt/data/vezilka/media:/app/media
+      - ./data/static:/app/staticfiles
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - vezilka
+
+  # OCR worker (`ocr` queue). The CPU/RAM workhorse - Tesseract +
+  # PyMuPDF + the per-page batch scheduler. Concurrency 10 = 10
+  # pages OCR'd in parallel. Sized so one batch task's peak memory
+  # (~1 GiB) × 10 ≈ 10 GiB stays under the mem_limit with headroom
+  # for spikes. The streaming preview PDF append from
+  # tasks._append_pages_to_preview_pdf is the reason peak RAM stays
+  # bounded regardless of submission size.
+  celery-ocr:
+    build:
+      context: ./vezilka-be
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    logging: *default-logging
+    mem_limit: 10g
+    cpus: 10.0
+    env_file: .env
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+      # Defense in depth (#131): explicitly override any RUN_DJANGO_BOOTSTRAP=1
+      # that might leak in from .env. Only the `backend` service (above) runs
+      # migrate + collectstatic. Concurrent migrate from multiple celery
+      # services races on Postgres locks and can deadlock on non-trivial
+      # migrations.
+      RUN_DJANGO_BOOTSTRAP: "0"
+    command:
+      - celery
+      - -A
+      - vezilka_data_donations
+      - worker
+      - -Q
+      - ocr
+      - -n
+      - ocr@%h
+      - --loglevel=info
+      - --concurrency=10
+    healthcheck:
+      disable: true
+    volumes:
+      # 1 TB volume, not ./data/ - see the backend service for why.
+      - /mnt/data/vezilka/media:/app/media
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+    networks:
+      - vezilka
+
+  # Default worker (`default` queue). Auth emails, OCR completion
+  # email, the upcoming janitor - anything that's NOT a long-running
+  # OCR batch. Kept small and isolated so a 25-minute OCR job can
+  # never head-of-line block a password-reset confirmation.
+  celery-default:
+    build:
+      context: ./vezilka-be
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    logging: *default-logging
+    mem_limit: 1.5g
+    cpus: 2.0
+    env_file: .env
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+      RUN_DJANGO_BOOTSTRAP: "0"
+    command:
+      - celery
+      - -A
+      - vezilka_data_donations
+      - worker
+      - -Q
+      - default
+      - -n
+      - default@%h
+      - --loglevel=info
+      - --concurrency=6
+    healthcheck:
+      disable: true
+    volumes:
+      # 1 TB volume, not ./data/ - see the backend service for why.
+      - /mnt/data/vezilka/media:/app/media
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+    networks:
+      - vezilka
+
+  # Celery Beat - fires the scheduled tasks defined in
+  # vezilka_data_donations/celery.py's beat_schedule
+  # (mark_stale_processing_failed every 5 min,
+  # cleanup_ocr_intermediates daily). Tiny resource budget; just a
+  # scheduler. The schedule file is bind-mounted so a container
+  # restart doesn't drop a tick.
+  celery-beat:
+    build:
+      context: ./vezilka-be
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    logging: *default-logging
+    mem_limit: 256m
+    cpus: 0.25
+    env_file: .env
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+      RUN_DJANGO_BOOTSTRAP: "0"
+    command:
+      - celery
+      - -A
+      - vezilka_data_donations
+      - beat
+      - --loglevel=info
+      - --schedule=/var/lib/celery/celerybeat-schedule
+    healthcheck:
+      disable: true
+    volumes:
+      - ./data/celery-beat:/var/lib/celery
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+    networks:
+      - vezilka
+
+  frontend:
+    build:
+      context: ./vezilka-fe
+      dockerfile: Dockerfile
+      args:
+        # Empty string ⇒ frontend uses same-origin (relative) URLs and nginx
+        # routes /api/ to backend. Set to a full URL only if the FE needs to
+        # talk to a backend on a different host.
+        NEXT_PUBLIC_API_URL: ""
+        # NEXT_PUBLIC_* env vars must be passed as build args so they're
+        # inlined into the JS bundle by `next build`. The ${VAR} form pulls
+        # the value from .env at compose time. Empty values are fine - the
+        # FE feature flags off (e.g. isGoogleEnabled() returns false) until
+        # the var is populated.
+        NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${NEXT_PUBLIC_GOOGLE_CLIENT_ID:-}
+        NEXT_PUBLIC_FACEBOOK_APP_ID: ${NEXT_PUBLIC_FACEBOOK_APP_ID:-}
+        # Public reCAPTCHA v2 site key - empty leaves the checkbox dormant.
+        NEXT_PUBLIC_RECAPTCHA_SITE_KEY: ${NEXT_PUBLIC_RECAPTCHA_SITE_KEY:-}
+        # Release feature gates. Default "false" ⇒ the /ocr and /check-text
+        # flows are hidden + route-blocked. Set to "true" in .env and rebuild
+        # the frontend image to launch them. See vezilka-fe/lib/featureFlags.js.
+        NEXT_PUBLIC_OCR_ENABLED: ${NEXT_PUBLIC_OCR_ENABLED:-false}
+        NEXT_PUBLIC_CHECK_TEXT_ENABLED: ${NEXT_PUBLIC_CHECK_TEXT_ENABLED:-false}
+        NEXT_PUBLIC_ENABLE_ENGLISH_UI: ${NEXT_PUBLIC_ENABLE_ENGLISH_UI:-false}
+    restart: unless-stopped
+    logging: *default-logging
+    # Next.js standalone is a SINGLE Node process and cannot use more than
+    # one core, so the frontend scales HORIZONTALLY, not by raising cpus.
+    # 4 replicas (load tests showed the 1-process tier was the binding
+    # constraint at ~27 rps). nginx balances across them via the upstream
+    # `server frontend:3000` name (Docker DNS returns all replica IPs);
+    # restart nginx after scaling so it re-resolves.
+    deploy:
+      replicas: 4
+    mem_limit: 1g
+    cpus: 1.5
+    # Runtime-only var (no NEXT_PUBLIC_ prefix, so not in the client
+    # bundle). Used by Server Components that need to fetch from the
+    # backend during SSR - e.g. app/page.js seeds the homepage counters
+    # from /api/stats/home/ before render. The client bundle still uses
+    # relative URLs through nginx.
+    environment:
+      BE_INTERNAL_URL: http://backend:8000
+    depends_on:
+      - backend
+    networks:
+      - vezilka
+
+  nginx:
+    image: nginx:1.27.5-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+    restart: unless-stopped
+    logging: *default-logging
+    # Bumped 128m → 512m: the 512 MiB tmpfs at /var/cache/nginx (for OCR
+    # upload bodies) plus a busy event-loop with multiple concurrent
+    # large responses (preview PDF, status partialJson) pushed the old
+    # 128 MiB cap to OOM - visible as "stuck loading" admin/site because
+    # nginx itself was the choke point.
+    mem_limit: 1g
+    cpus: 3.0
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./data/static:/var/www/static:ro
+      # 1 TB volume, not ./data/ - see the backend service for why. Read-only:
+      # nginx only ever serves these bytes (avatars directly, everything else
+      # via the internal X-Accel-Redirect location).
+      - /mnt/data/vezilka/media:/var/www/media:ro
+      - ./docker/certbot/conf:/etc/letsencrypt:ro
+      # ACME http-01 webroot (#196). Shared RW with the certbot sidecar
+      # below - certbot writes challenge tokens here on renewal, nginx
+      # serves them on :80 via `location /.well-known/acme-challenge/`
+      # before the 301 to HTTPS kicks in. :ro on nginx is fine; only
+      # certbot needs write access.
+      - ./docker/certbot/www:/var/www/certbot:ro
+    # #195 - mount /var/cache/nginx as tmpfs so a 600 MB OCR upload
+    # doesn't spill into the container's writable overlay. The
+    # nginx.conf at http scope sets `client_body_temp_path
+    # /var/cache/nginx/client_body 1 2`; the large-body locations
+    # (/api/ocr/upload/, /api/submissions/handwritten|audio/) flip
+    # `proxy_request_buffering off` so most bytes stream straight
+    # through to gunicorn, but the pre-streaming buffer + any small
+    # spill still needs a writable temp dir. 512 MiB is enough for
+    # the streaming window across all 50 perip connections
+    # (client_body_buffer_size 64k each → ~3 MiB worst case, plus
+    # generous slack for slow-client overflow before the streaming
+    # kicks in). Wiped at every container restart by definition; we
+    # don't want this state to persist anyway.
+    tmpfs:
+      - /var/cache/nginx:rw,size=512m,mode=0755
+    # Periodic reload so cert renewals (written by the certbot sidecar
+    # into /etc/letsencrypt) get picked up without a manual
+    # `docker compose exec nginx nginx -s reload`. The reload is a
+    # near-no-op (~50ms, zero dropped connections - nginx forks new
+    # worker processes and drains the old ones). 12h cadence aligns with
+    # certbot's check loop; worst case a freshly renewed cert is served
+    # 12h after issuance, well inside Let's Encrypt's 30-day pre-expiry
+    # renewal window. Without this, the certbot sidecar happily renews
+    # to disk but nginx keeps serving the cached cert until restart and
+    # the cert expires unnoticed.
+    command:
+      - /bin/sh
+      - -c
+      - |
+        nginx -g 'daemon off;' &
+        NGINX_PID=$$!
+        ( while :; do sleep 12h; nginx -s reload 2>&1 || true; done ) &
+        wait $$NGINX_PID
+    depends_on:
+      - backend
+      - frontend
+    networks:
+      - vezilka
+
+  # Cert renewal sidecar (#196). Without this the entire TLS lifecycle
+  # depends on someone SSHing into the host and running `certbot renew`
+  # by hand - certs silently expire on day 90 and the site goes dark.
+  # The renewal loop calls `certbot renew` every 12h; renew is a no-op
+  # until <30 days remain on a cert. http-01 validation flows through
+  # the shared /var/www/certbot webroot that nginx serves on :80, so no
+  # extra ports are exposed and no DNS API credentials are needed.
+  # Initial cert issuance is a one-shot manual step (see docs/) - this
+  # sidecar only handles renewals.
+  certbot:
+    image: certbot/certbot:v5.6.0
+    restart: unless-stopped
+    logging: *default-logging
+    volumes:
+      - ./docker/certbot/conf:/etc/letsencrypt
+      - ./docker/certbot/www:/var/www/certbot
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        trap exit TERM
+        while :; do
+          certbot renew --quiet --webroot -w /var/www/certbot
+          sleep 12h & wait $${!}
+        done
+    networks:
+      - vezilka
+
+networks:
+  vezilka:
+    driver: bridge

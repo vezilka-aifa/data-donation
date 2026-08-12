@@ -1,0 +1,23 @@
+Django>=5.0,<6.1
+django-unfold>=0.70,<1.0
+djangorestframework>=3.14,<4.0
+djangorestframework-simplejwt>=5.3,<6.0
+django-cors-headers>=4.3,<5.0
+Pillow>=12.0,<13.0
+psycopg2-binary>=2.9,<3.0
+python-dotenv>=1.0,<2.0
+google-auth>=2.25,<3.0
+requests>=2.31,<3.0
+pre-commit>=4.0,<5.0
+celery>=5.4,<6.0
+redis>=7.0,<8.0
+msal>=1.28,<2.0
+pymupdf>=1.24,<2.0
+lxml>=6.0,<7.0
+reportlab>=4.2,<5.0
+python-bidi>=0.4,<1.0
+# Language detection for the public-donation Macedonian gate. Lingua bundles its
+# models in the wheel (no runtime download) and, unlike langid, separates
+# Macedonian from Serbian/Bulgarian/Russian. Lazily imported + built with a
+# curated language subset in donations/language_detect.py.
+lingua-language-detector>=2.0,<3.0

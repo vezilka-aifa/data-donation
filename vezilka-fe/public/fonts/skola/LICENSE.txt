@@ -1,0 +1,31 @@
+Skola Sans Pro + Skola Sans Cn Pro
+==================================
+
+Designer:      Storm Type Foundry
+Distribution:  Free public download from the Republic of North Macedonia's
+               Ministry of Information Society, as part of the national
+               typography initiative. The Skola family - SkolaSerif,
+               SkolaCnSerif, SkolaSans, SkolaCnSans - is the freely
+               redistributable tier. The companion Stobi family is
+               restricted to government use.
+
+Use:           Free for any use, including public web hosting and
+               redistribution. This directory is committed to the public
+               Vezilka repo under that grant.
+
+Files in this directory:
+  SkolaSans-Regular.woff2   - 400, normal
+  SkolaSans-Italic.woff2    - 400, italic   (from SkolaSans-RegularItalic.otf)
+  SkolaSans-Medium.woff2    - 500, normal
+  SkolaSans-Bold.woff2      - 700, normal
+  SkolaSansCn-Bold.woff2    - 700, normal   (condensed display)
+  SkolaSansCn-Black.woff2   - 900, normal   (condensed display)
+
+Source format: OTF (Storm Type Foundry).
+Re-encoded:    WOFF2 via fontTools / pyftsubset.
+Subset:        U+0020-007E (Basic Latin)
+               U+00A0-024F (Latin-1, Latin Extended-A/B)
+               U+0400-04FF (Cyrillic)
+               U+2010-2027, U+2030-205E (punctuation)
+               U+2070-209F (super/subscript)
+               U+2190-21FF (arrows - used by some lucide icons via text)

@@ -1,0 +1,237 @@
+# =============================================================================
+# Vezilka repo-root .gitignore
+#
+# Goal: defense-in-depth against accidental credential / data leaks.
+# `vezilka-be/.gitignore` and `vezilka-fe/.gitignore` cover stack-specific
+# build artifacts; this file is broad and project-level, covering anything
+# either app might drop near the root.
+#
+# Rule of thumb: if it could contain a secret, a password, a private key,
+# user data, or production state, it's listed here.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Secrets and credentials  (NEVER commit these)
+# -----------------------------------------------------------------------------
+# Environment files - every variant, every depth
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!.env.docker.example
+!**/.env.example
+!**/.env.docker.example
+
+# Generic secret / credential files
+secrets/
+secrets.*
+credentials.*
+*.secret
+*.secrets
+*.credentials
+**/credentials.json
+**/serviceAccount*.json
+**/service-account*.json
+
+# Crypto material - private keys, certificates, key stores
+*.pem
+*.key
+*.crt
+*.cer
+*.csr
+*.der
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.truststore
+
+# SSH / GPG private material
+id_rsa
+id_rsa.*
+id_dsa
+id_dsa.*
+id_ecdsa
+id_ecdsa.*
+id_ed25519
+id_ed25519.*
+*.gpg
+*.pgp
+*.asc
+
+# Git / package manager credentials (these can carry tokens)
+.git-credentials
+.netrc
+.npmrc
+.yarnrc
+.yarnrc.yml
+.pypirc
+
+# Cloud provider credentials
+.aws/
+.gcp/
+.gcloud/
+gha-creds-*.json
+.azure/
+.kube/
+kubeconfig
+kubeconfig.*
+
+# Password managers / vaults that should never appear in a repo
+*.kdbx
+*.1pux
+*.agilekeychain
+
+# Database dumps and backups (may contain user data, password hashes, PII)
+*.sql
+*.sql.gz
+*.dump
+*.bak
+backups/
+**/backups/
+db_backups/
+pg_dumps/
+
+# -----------------------------------------------------------------------------
+# Production runtime / persistent data
+# -----------------------------------------------------------------------------
+# The bind-mounted host data directory referenced in docker-compose.yml.
+# Contains postgres data, redis snapshots, uploaded media, collected static.
+data/
+**/data/postgres/
+**/data/redis/
+**/data/media/
+**/data/static/
+
+# Uploaded user content (handwriting / audio / OCR submissions)
+audio_submissions/
+handwritten_submissions/
+ocr_submissions/
+**/audio_submissions/
+**/handwritten_submissions/
+**/ocr_submissions/
+media/
+**/media/
+
+# Locally generated derivative artifacts
+extracted_texts/
+corrected_ocr/
+*.zip
+
+# -----------------------------------------------------------------------------
+# Logs and diagnostics
+# -----------------------------------------------------------------------------
+*.log
+logs/
+**/*.log
+**/logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+celerybeat-schedule
+celerybeat.pid
+
+# -----------------------------------------------------------------------------
+# Build outputs / caches (covered more thoroughly per-stack, kept here as a net)
+# -----------------------------------------------------------------------------
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+out/
+**/out/
+build/
+dist/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.venv/
+venv/
+env/
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+*.tsbuildinfo
+.eslintcache
+
+# -----------------------------------------------------------------------------
+# OS junk
+# -----------------------------------------------------------------------------
+.DS_Store
+**/.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.Spotlight-V100
+.Trashes
+.fseventsd
+
+# -----------------------------------------------------------------------------
+# Editor / IDE workspace files
+# -----------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+*~
+.\#*
+\#*\#
+.history/
+*.sublime-workspace
+*.sublime-project
+
+# AI/agent local state (often holds tokens, history, or per-machine config)
+.cursorignore
+.cursorindexingignore
+.aider*
+.cline/
+.continue/
+AGENTS.md
+**/AGENTS.md
+# Claude Code: per-user session state is ignored; repo-level config
+# (agents, commands, hooks, shared settings) IS tracked so the team
+# shares the same collaborator setup.
+.claude/projects/
+.claude/.cache/
+.claude/settings.local.json
+.claude/non-security-review/
+.claude/security-review/
+
+# -----------------------------------------------------------------------------
+# Certbot runtime data - TLS PRIVATE KEYS live here. Never commit.
+# `docker/nginx.conf` and the certbot service definition in
+# docker-compose.yml are checked in; the issued certs + ACME state are
+# host-local and should be re-issued (or restored from the host backup)
+# rather than tracked in git.
+# -----------------------------------------------------------------------------
+docker/certbot/
+
+# -----------------------------------------------------------------------------
+# Temporary / scratch
+# -----------------------------------------------------------------------------
+tmp/
+temp/
+*.tmp
+*.temp
+*.orig
+*.rej
+
+# Standalone local documentation generated for professor curl testing
+/ocr-api-curl-guide-mk.html
+
+# Local pip install created by ad-hoc `pip install --user` inside the BE dir (not a real venv)
+vezilka-be/.local/
+# Claude Code session plan files (ephemeral working artifacts)
+.claude/plans/

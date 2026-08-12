@@ -1,0 +1,19 @@
+# OCR engine runtime dependencies (Python 3.12).
+#
+# The recognition + geometry stack (dots_ocr, torch, python-doctr) is heavy and
+# is shared with the dots.ocr install. See CLAUDE.md "Setup" for the two paths
+# (reuse the dots.ocr venv = only reportlab + python-bidi are new; or a fresh
+# venv = everything below plus the dots_ocr editable install).
+
+fastapi
+uvicorn[standard]
+python-multipart
+pymupdf
+pillow
+numpy
+reportlab
+python-bidi
+python-doctr[torch]
+
+# dots_ocr is NOT on PyPI — install editable from the cloned repo:
+#   pip install -e /home/stefan.trajanovski/dots.ocr

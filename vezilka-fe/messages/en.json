@@ -1,0 +1,2072 @@
+{
+  "copy": {
+    "authSharedCopy": {
+      "logoAlt": "Vezilka",
+      "or": "or",
+      "emailLabel": "Email",
+      "emailPlaceholder": "user@example.com",
+      "passwordPlaceholder": "••••••••",
+      "backToLogin": "Back to sign in",
+      "loadingButton": "Loading…",
+      "resendSuccess": "The confirmation link has been sent again. Check your inbox.",
+      "legalNotice": {
+        "prefix": "By continuing, you agree to our",
+        "terms": "Terms",
+        "and": "and",
+        "privacy": "Privacy Policy"
+      }
+    },
+    "loginCopy": {
+      "title": "Welcome back",
+      "subtitle": "Sign in to continue contributing",
+      "passwordLabel": "Password",
+      "rememberMe": "Remember me",
+      "forgotPassword": "Forgot your password?",
+      "submit": "Sign in",
+      "submitting": "Signing in...",
+      "google": "Sign in with Google",
+      "facebook": "Sign in with Facebook",
+      "noAccount": "Don't have an account?",
+      "registerLink": "Register",
+      "pendingConfirmation": "Your account ({email}) has not been confirmed yet. Select the button to receive a new confirmation link.",
+      "resendLink": "Send the link again",
+      "errors": {
+        "emailNotConfirmed": "Confirm your email before signing in.",
+        "accountDisabled": "This account is disabled. Contact support.",
+        "invalidCredentials": "Invalid sign-in details.",
+        "googleFailed": "Google sign-in failed."
+      }
+    },
+    "registerCopy": {
+      "title": "Create an account",
+      "subtitle": "Join the community preserving the Macedonian language",
+      "benefits": [
+        "Appear on the leaderboard",
+        "Track your statistics"
+      ],
+      "usernameLabel": "Username",
+      "usernamePlaceholder": "vezilka_user",
+      "firstNameLabel": "First name",
+      "firstNamePlaceholder": "First name",
+      "lastNameLabel": "Last name",
+      "lastNamePlaceholder": "Last name",
+      "municipalityLabel": "Municipality",
+      "municipalityPlaceholder": "Select a municipality (optional)",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "At least 8 characters",
+      "confirmPasswordLabel": "Confirm password",
+      "confirmPasswordPlaceholder": "Repeat password",
+      "agree": {
+        "prefix": "I agree to the",
+        "terms": "Terms of Use",
+        "and": "and the",
+        "privacy": "Privacy Policy"
+      },
+      "termsRequired": "You must agree to the Terms of Use to continue.",
+      "legal": {
+        "intro": "Before continuing, read and accept:",
+        "termsCta": "Terms of Use",
+        "privacyCta": "Privacy Policy",
+        "readAccept": "Read and accept",
+        "accepted": "Accepted",
+        "acceptButton": "I accept",
+        "close": "Close",
+        "scrollHint": "Scroll to the end to read the entire document.",
+        "required": "You must accept the Terms of Use and Privacy Policy to continue."
+      },
+      "submit": "Register",
+      "submitting": "Registering...",
+      "google": "Register with Google",
+      "facebook": "Register with Facebook",
+      "haveAccount": "Already have an account?",
+      "loginLink": "Sign in",
+      "anonymous": "Or contribute anonymously →",
+      "errors": {
+        "googleFailed": "Google registration failed.",
+        "facebookFailed": "Facebook registration failed."
+      }
+    },
+    "forgotPasswordCopy": {
+      "title": "Forgot your password?",
+      "subtitle": "Enter your email and we will send you a reset link.",
+      "submit": "Send reset link",
+      "submitting": "Sending...",
+      "sentTitle": "Check your email",
+      "sentBody": "If the account exists, you will receive a password reset link."
+    },
+    "resetPasswordCopy": {
+      "title": "Reset password",
+      "subtitle": "Enter a new password for your account.",
+      "newPasswordLabel": "New password",
+      "confirmPasswordLabel": "Confirm password",
+      "submit": "Change password",
+      "submitting": "Saving...",
+      "successTitle": "Password changed",
+      "successBody": "Your password has been reset successfully. You will be redirected to sign in.",
+      "missingParams": "Reset parameters are missing."
+    },
+    "checkYourEmailCopy": {
+      "title": "Check your inbox",
+      "subtitle": "We sent a confirmation link to your email.",
+      "clickPrefix": "Select the link we sent to",
+      "clickSuffix": "to activate your account.",
+      "bodyNoEmail": "Select the link we sent to your email to activate your account.",
+      "spamNote": "Can't see it? Check your spam or junk folder.",
+      "resend": "Send the link again",
+      "resending": "Sending..."
+    },
+    "confirmEmailCopy": {
+      "title": "Email confirmation",
+      "working": "Confirming your account...",
+      "successTitle": "Account activated",
+      "successBody": "You will be redirected to the home page.",
+      "errorTitle": "The link is invalid",
+      "incompleteLink": "The confirmation link is invalid or incomplete.",
+      "resendLabel": "Enter your email for a new link:",
+      "resendSubmit": "Send a new link",
+      "resendSuccess": "If the email exists and the account is awaiting confirmation, a new link has been sent."
+    },
+    "emailSetupCopy": {
+      "welcomeTitle": "Just one more step",
+      "settingsTitle": "Add email",
+      "welcomeIntro": "Welcome to Vezilka! Add an email so you can recover your account if Facebook becomes unavailable.",
+      "settingsIntro": "Add an email to your account for notifications and account recovery.",
+      "emailRequired": "Enter an email.",
+      "emailTaken": "This email is already used by another user.",
+      "submit": "Add email",
+      "submitting": "Sending...",
+      "skipNote": "Without an email, you cannot recover your account if Facebook becomes unavailable. You can add an email later from your profile.",
+      "skip": "Skip for now"
+    },
+    "setUsernameCopy": {
+      "title": "Set a username",
+      "intro": "Choose a username for your profile to continue.",
+      "label": "Username",
+      "placeholder": "for example, marko_direktor",
+      "saveFailed": "Could not save.",
+      "saveUsernameFailed": "Could not save the username.",
+      "submit": "Save and continue",
+      "submitting": "Saving…"
+    },
+    "siteCopy": {
+      "name": "Vezilka",
+      "logoAlt": "Vezilka logo",
+      "defaultTitle": "Vezilka - Preserving the Macedonian Language",
+      "titleTemplate": "%s - Vezilka",
+      "description": "Help preserve the Macedonian language for future generations by digitizing texts, manuscripts, and audio recordings."
+    },
+    "uiCopy": {
+      "dropdownPlaceholder": "Select…"
+    },
+    "municipalityCopy": {
+      "outsideMacedonia": "I live outside North Macedonia"
+    },
+    "paginationCopy": {
+      "prev": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {total}"
+    },
+    "navCopy": {
+      "items": [
+        {
+          "label": "Home",
+          "path": "/"
+        },
+        {
+          "label": "Donate",
+          "path": "/contribute"
+        },
+        {
+          "label": "Leaderboard",
+          "path": "/leaderboard"
+        },
+        {
+          "label": "Guide",
+          "path": "/tutorial"
+        },
+        {
+          "label": "About us",
+          "path": "/about"
+        },
+        {
+          "label": "Contact",
+          "path": "/contact"
+        }
+      ],
+      "profile": "Profile",
+      "logout": "Sign out",
+      "login": "Sign in",
+      "register": "Register",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu"
+    },
+    "footerCopy": {
+      "tagline": "Together, we are building the largest digital archive of the Macedonian language.",
+      "platform": {
+        "heading": "Platform",
+        "links": [
+          {
+            "label": "Mission",
+            "path": "/mission"
+          },
+          {
+            "label": "Donate",
+            "path": "/contribute"
+          },
+          {
+            "label": "Leaderboard",
+            "path": "/leaderboard"
+          }
+        ]
+      },
+      "information": {
+        "heading": "Information",
+        "links": [
+          {
+            "label": "About us",
+            "path": "/about"
+          },
+          {
+            "label": "Partners",
+            "path": "/partners"
+          },
+          {
+            "label": "Contact",
+            "path": "/contact"
+          }
+        ]
+      },
+      "legal": {
+        "heading": "Legal",
+        "links": [
+          {
+            "label": "Terms of Use",
+            "path": "/terms"
+          },
+          {
+            "label": "Privacy Policy",
+            "path": "/privacy"
+          }
+        ]
+      },
+      "funders": [
+        {
+          "src": "/images/ai_factories_black.png",
+          "alt": "AI Factories",
+          "width": 1254,
+          "height": 1254
+        },
+        {
+          "src": "/images/eurohpc_black.png",
+          "alt": "EuroHPC",
+          "width": 1600,
+          "height": 696
+        },
+        {
+          "src": "/images/eu_cofunded_black.png",
+          "alt": "Co-funded by the European Union",
+          "width": 2172,
+          "height": 724
+        }
+      ],
+      "fundingNotice": "Co-funded by the European Union. The views and opinions expressed are solely those of the author or authors and do not necessarily reflect those of the European Union or EuroHPC. Neither the European Union nor EuroHPC can be held responsible for them.",
+      "copyright": "© 2026 Vezilka · Faculty of Computer Science and Engineering · Ss. Cyril and Methodius University in Skopje"
+    },
+    "bugReportCopy": {
+      "fab": "Report an issue",
+      "heading": "Report an issue or suggest an improvement",
+      "close": "Close",
+      "nameLabel": "Full name",
+      "namePlaceholder": "Full name",
+      "emailLabel": "Email",
+      "emailPlaceholder": "user@example.com",
+      "messageLabel": "Description",
+      "messagePlaceholder": "What happened? / What do you suggest?",
+      "submit": "Send",
+      "submitting": "Sending...",
+      "footnote": "Your message will be sent to the Vezilka team.",
+      "successTitle": "Thank you!",
+      "successBody": "We received your message and will review it.",
+      "errorRateLimit": "Too many attempts. Try again later.",
+      "errorGeneric": "Something went wrong. Try again.",
+      "errorNetwork": "Network error."
+    },
+    "donationCopy": {
+      "donateText": {
+        "title": "Donate text",
+        "description": "Upload your own original text in any format: PDF, Word, or photos. We will process it and include it in the corpus.",
+        "cta": "Start"
+      },
+      "donateAudio": {
+        "title": "Donate your voice",
+        "description": "Read a short Macedonian text aloud. Your recording helps technology understand our speech better.",
+        "cta": "Start"
+      },
+      "checkText": {
+        "title": "Check text",
+        "description": "Help us check and, where needed, correct texts from our corpus.",
+        "cta": "Start"
+      },
+      "ocr": {
+        "title": "Donate and check text",
+        "description": "Upload a scanned document. The system will recognize the text, and you can correct any errors and download it as a digital PDF.",
+        "cta": "Start"
+      },
+      "donateHandwriting": {
+        "title": "Donate handwriting",
+        "description": "Help make old letters, notes, and handwritten documents readable, searchable, and preserved for future generations.",
+        "cta": "Start"
+      },
+      "contactIdea": {
+        "title": "Do you have another idea for how to help?",
+        "description": "Do you have a different donation idea or suggestion? Contact us and we will find a solution together.",
+        "cta": "Contact us"
+      },
+      "checkDonations": {
+        "title": "Review donated content",
+        "description": "Help us review community donations.",
+        "cta": "Learn more"
+      }
+    },
+    "donationFlowCopy": {
+      "showVideoTutorial": "Show video guide",
+      "videoTutorialTitles": {
+        "donateAudio": "Video guide - audio donation",
+        "donateHandwriting": "Video guide - handwriting donation",
+        "donateText": "Video guide - text donation",
+        "ocr": "Video guide - document scanning"
+      },
+      "useOurText": "Use our text",
+      "useOwnText": "Use your own text",
+      "submitSuccess": "Your donation was submitted successfully. Thank you!",
+      "submitFailed": "Submission failed. Try again.",
+      "anonLimit": {
+        "title": "Anonymous donation daily limit reached",
+        "body": "As an anonymous user, you can donate up to twice per day. Register to continue donating without this limit. Note: the limit is counted per network, so it may be shared if you share an internet connection.",
+        "register": "Registration",
+        "login": "Sign in",
+        "close": "Close"
+      },
+      "fileWord": "{n, plural, =1 {file} other {files}}",
+      "pageWord": "{n, plural, =1 {page} other {pages}}"
+    },
+    "readingTextCopy": {
+      "heading": "Read this text",
+      "handwritingHeading": "Write this text.",
+      "thanks": "Thank you for your time.",
+      "loading": "Loading...",
+      "empty": "Generated text will appear here.",
+      "pointsNote": "You will earn {points} {points, select, 1 {point} other {points}} by donating this text.",
+      "bookExcerpt": "This text is an excerpt from “{book}.”",
+      "wordCount": "{n} {n, select, 1 {word} other {words}}",
+      "decreaseFont": "Decrease font size",
+      "increaseFont": "Increase font size",
+      "copy": "Copy",
+      "changeText": "Change text"
+    },
+    "audioRecorderCopy": {
+      "heading": "Record audio",
+      "speakClearly": "Please speak clearly and naturally.",
+      "startHint": "Select “Start” to begin recording.",
+      "recording": "Recording...",
+      "ready": "Ready",
+      "preparing": "Preparing…",
+      "errors": {
+        "micDenied": "Microphone access was denied. Allow access and try again.",
+        "noMic": "No microphone was found.",
+        "recordUnsupported": "Recording is not supported in this browser."
+      },
+      "start": "Start",
+      "stop": "Stop",
+      "reset": "Reset",
+      "playbackPlaceholder": "Your audio will appear here.",
+      "submit": "Submit audio",
+      "submitting": "Sending…",
+      "waveformIdle": "Your waveform will appear here.",
+      "waveformWaiting": "There is no recording yet"
+    },
+    "provideTextCopy": {
+      "heading": "Enter your text",
+      "subheading": "Choose how you want to share the text.",
+      "modeQuestion": "How would you like to share the text?",
+      "writeMode": "Write",
+      "uploadMode": "Upload",
+      "changeMode": "Change method",
+      "writeHeading": "Enter your text here.",
+      "writeHint": "Write the text you want to donate.",
+      "textareaPlaceholder": "Enter text here...",
+      "fileHeading": "Upload a document containing the text",
+      "fileHint": "A PDF with a text layer or a scanned image of the original.",
+      "remove": "Remove",
+      "formats": "Accepted formats: document (PDF) or image (JPG, PNG). Maximum 50 MB."
+    },
+    "handwritingUploadCopy": {
+      "noImagesAlert": "Upload at least one image before submitting.",
+      "heading": "Upload a handwriting image",
+      "remove": "Remove",
+      "removeFile": "Remove {name}",
+      "send": "Send",
+      "sending": "Sending…",
+      "selectedImages": "Selected images:",
+      "formats": "Accepted formats: image (JPG, PNG)",
+      "chooseFile": "Choose file",
+      "noFileChosen": "No file selected",
+      "filesSelected": "{n} {n, select, 1 {file} other {files}}"
+    },
+    "donateTextCopy": {
+      "unsupportedFormat": "Unsupported format: {list}",
+      "tooManyFiles": "You can attach up to {max} files.",
+      "totalTooBig": "The total size cannot exceed {limit}.",
+      "received": "Your donation was received. Thank you!",
+      "sent": "Your donation was submitted.",
+      "sentSummary": "{n} {fileWord} uploaded. We will review them and add them to the corpus.",
+      "earnedPoints": "You earned {n} {n, select, 1 {point} other {points}} for this donation.",
+      "donateMore": "Donate more",
+      "uploading": "Uploading...",
+      "slowUploadNote": "Large donations may take several minutes over a slow connection.",
+      "dropHint": "Upload file(s)",
+      "acceptedFormats": "PDF, JPG, PNG, TIFF, and DOC/DOCX",
+      "formats": "Accepted formats: {list}.",
+      "limits": "You can upload up to {maxCount} files at once, with a combined size of up to {maxSize}.",
+      "pointsNote": "Signed-in users earn 10 points for each page of text.",
+      "submit": "Submit donation",
+      "submitting": "Sending…",
+      "removeFile": "Remove {name}"
+    },
+    "editorCopy": {
+      "ocrEditor": "Correction mode",
+      "originalDocument": "Original document",
+      "preview": "Preview",
+      "edit": "Edit",
+      "remove": "Delete",
+      "add": "＋ Add",
+      "editModeBadge": "Edit mode",
+      "previewModeBadge": "Preview mode",
+      "editingBadge": "Editing",
+      "viewOnlyBadge": "View only",
+      "editText": "Edit text",
+      "cancel": "Cancel",
+      "save": "Save",
+      "prev": "Previous",
+      "next": "Next",
+      "pageLabel": "Page",
+      "pageOf": "Page {current} of {total}",
+      "ofTotal": "of {total}",
+      "preparingPreview": "Preparing document preview…",
+      "noFile": "No file has been uploaded.",
+      "loadingPage": "Loading page…",
+      "wordGone": "The word no longer exists, so the changes were not saved.",
+      "tapToAddHint": "Tap to place a new box.",
+      "moveBox": "Move",
+      "resizeBox": "Resize",
+      "confirmBox": "Confirm and enter text",
+      "viewPicker": {
+        "button": "Choose view",
+        "heading": "Choose view",
+        "description": "Choose how to view and edit the document.",
+        "close": "Close",
+        "views": {
+          "document": {
+            "title": "Document",
+            "description": "The original document you uploaded, without annotations."
+          },
+          "boxes": {
+            "title": "Correction boxes",
+            "description": "Edit recognized text in boxes over the document. You can add and delete boxes."
+          },
+          "text": {
+            "title": "Plain text",
+            "description": "All recognized text as plain text for quickly correcting word errors."
+          },
+          "split": {
+            "title": "Split view",
+            "description": "The document on the left and editable plain text on the right."
+          }
+        }
+      },
+      "textView": {
+        "editOnlyHint": "You can edit only existing text here. Use the box view to add or delete words.",
+        "structureRejected": "Text cannot be added or deleted here. Use the box view.",
+        "lineBreaksNote": "The layout approximately follows the document. Spacing and line breaks are for readability only and are not saved."
+      }
+    },
+    "ocrPageCopy": {
+      "rateLimited": "Too many requests: {message}",
+      "rateLimitedGeneric": "Too many requests. Wait a moment and try again.",
+      "scanFailed": "Scanning failed. Try again.",
+      "uploadFailed": "File upload failed.",
+      "cancelNotPossible": "Cancellation is not possible right now.",
+      "sessionExpired": "The session for this document has expired. Upload it again.",
+      "sessionLoadFailed": "Could not load the session.",
+      "changesSaved": "Changes saved successfully!",
+      "saveFailed": "Could not save the changes.",
+      "fileProcessed": "The file was processed and downloaded successfully!",
+      "finalizeFailed": "Could not finalize the document.",
+      "filesSummary": "{n} {n, select, 1 {file} other {files}} uploaded",
+      "scanJob": "Scan {jobId}",
+      "scan": "Scanning",
+      "resumedSession": "Resumed session",
+      "documentProcessed": "The document has been processed.",
+      "earnedPoints": "You earned {n} {n, select, 1 {point} other {points}} for this donation.",
+      "downloadStarted": "The download started automatically. If something went wrong, download it again.",
+      "downloadAgain": "Download again",
+      "startNewScan": "Start a new scan",
+      "uploading": "Uploading...",
+      "slowUploadNote": "Large documents may take several minutes over a slow connection.",
+      "cancelUpload": "Cancel upload",
+      "uploadHeading": "Upload a document for processing",
+      "dropHint": "Select or drag a document here",
+      "chooseFile": "Choose file",
+      "formats": "Accepted formats: document (PDF) or image (JPG, PNG)",
+      "emailNote": "If you are signed in, you will receive an email when processing is complete.",
+      "pointsNote": "Signed-in users earn 10 points for each page in the uploaded document.",
+      "scanning": "The system is scanning the text...",
+      "scannedPercent": "Scanned: {percent}%",
+      "processing": "Processing...",
+      "update": "Update",
+      "updateLoginOnly": "This feature is available only to signed-in users",
+      "generating": "Generating…",
+      "finish": "Finish",
+      "autosaving": "Saving…",
+      "autosaved": "Saved",
+      "sessionExpiredRelogin": "Your session expired. Sign in again; your changes are saved here."
+    },
+    "checkScannedCopy": {
+      "pageLoadFailed": "Could not load the page.",
+      "claimGone": "This review task is no longer active.",
+      "claimLoadFailed": "Could not load the review task.",
+      "changesSaved": "Changes saved.",
+      "submitted": "The review was submitted. Thank you!",
+      "cancelConfirm": "You will release these pages. Are you sure?",
+      "taskNote": "You will receive {count} pages from one document. You earn 1 point for each page you check.",
+      "loading": "Loading…",
+      "startCheck": "Start",
+      "submittedTitle": "The review was submitted.",
+      "pointsSummary": "You earned {points} {points, select, 1 {point} other {points}} for {n} {pageWord}.",
+      "startNewCheck": "Start a new review",
+      "documentFallback": "Document",
+      "pageOfWithNumber": "Page {current} of {total} (no. {pageNumber})",
+      "cancelling": "Cancelling…",
+      "cancel": "Cancel",
+      "saving": "Saving…",
+      "save": "Save",
+      "autosaving": "Saving…",
+      "autosaved": "Saved",
+      "sessionExpiredRelogin": "Your session expired. Sign in again; your changes are saved here.",
+      "submitting": "Sending…",
+      "finish": "Finish",
+      "pageAlt": "Page {pageNumber}"
+    },
+    "dialogAuthCopy": {
+      "heading": "Welcome!",
+      "intro": "Before continuing, would you like to sign in or register? Registered users receive these benefits:",
+      "perks": [
+        "Earn points for every donation",
+        "Compete on the leaderboard",
+        "View all your previous donations"
+      ],
+      "continueAnonymously": "Continue anonymously",
+      "login": "Sign in",
+      "register": "Register"
+    },
+    "dialogConsentCopy": {
+      "heading": "Before you continue",
+      "bodyBeforeTerms": "By using this platform, you agree to our",
+      "termsLink": "Terms of Use",
+      "bodyBetween": "and allow the collection and processing of your data in accordance with our",
+      "privacyLink": "Privacy Policy",
+      "decline": "I do not agree",
+      "accept": "I agree"
+    },
+    "dialogVideoCopy": {
+      "defaultTitle": "Video guide",
+      "close": "Close",
+      "unavailable": "The video is unavailable."
+    },
+    "dialogDonationMetaCopy": {
+      "heading": "A little more information",
+      "subheading": "These details help us understand the text's origin.",
+      "standardQuestion": "Is the text written in standard Macedonian?",
+      "standardYes": "Yes",
+      "standardNo": "No",
+      "dialectLabel": "Dialect",
+      "dialectFallback": "Unknown",
+      "digitalSourceNote": "The document uploaded as the text source is in a digital format, such as a digital PDF.",
+      "cancel": "Cancel",
+      "confirm": "Confirm and submit"
+    },
+    "DIALECT_GROUPS": [
+      {
+        "label": null,
+        "options": [
+          {
+            "value": "unknown",
+            "label": "Unknown"
+          }
+        ]
+      },
+      {
+        "label": "Northern - Western",
+        "options": [
+          {
+            "value": "tetovski",
+            "label": "Tetovo (Lower Polog)"
+          },
+          {
+            "value": "vratnicki",
+            "label": "Vratnica"
+          },
+          {
+            "value": "skopskocrnogorski",
+            "label": "Skopska Crna Gora"
+          }
+        ]
+      },
+      {
+        "label": "Northern - Eastern",
+        "options": [
+          {
+            "value": "kumanovski",
+            "label": "Kumanovo"
+          },
+          {
+            "value": "kratovski",
+            "label": "Kratovo"
+          },
+          {
+            "value": "krivopalanecki",
+            "label": "Kriva Palanka"
+          },
+          {
+            "value": "ovcepolski",
+            "label": "Ovche Pole"
+          }
+        ]
+      },
+      {
+        "label": "Western - Central",
+        "options": [
+          {
+            "value": "prilepsko_bitolski",
+            "label": "Prilep-Bitola"
+          },
+          {
+            "value": "kicevsko_porecki",
+            "label": "Kichevo-Poreche"
+          },
+          {
+            "value": "skopsko_veleski",
+            "label": "Skopje-Veles"
+          }
+        ]
+      },
+      {
+        "label": "Western - West and Northwest",
+        "options": [
+          {
+            "value": "gostivarski",
+            "label": "Gostivar (Upper Polog)"
+          },
+          {
+            "value": "goranski",
+            "label": "Gora"
+          },
+          {
+            "value": "rekanski",
+            "label": "Reka"
+          },
+          {
+            "value": "galicki",
+            "label": "Galichnik"
+          },
+          {
+            "value": "debarski",
+            "label": "Debar"
+          },
+          {
+            "value": "drimkolsko_golobrdski",
+            "label": "Drimkol-Golo Brdo"
+          },
+          {
+            "value": "vevcansko_radoski",
+            "label": "Vevchani-Radozhda"
+          },
+          {
+            "value": "struski",
+            "label": "Struga"
+          },
+          {
+            "value": "ohridski",
+            "label": "Ohrid"
+          },
+          {
+            "value": "gornoprespanski",
+            "label": "Upper Prespa"
+          },
+          {
+            "value": "dolnoprespanski",
+            "label": "Lower Prespa"
+          }
+        ]
+      },
+      {
+        "label": "Eastern and Southern - Eastern",
+        "options": [
+          {
+            "value": "tikvesko_mariovski",
+            "label": "Tikvesh-Mariovo"
+          },
+          {
+            "value": "stipsko_kocanski",
+            "label": "Shtip-Kochani"
+          },
+          {
+            "value": "strumicki",
+            "label": "Strumica"
+          },
+          {
+            "value": "malesevsko_pirinski",
+            "label": "Maleshevo-Pirin"
+          }
+        ]
+      },
+      {
+        "label": "Eastern and Southern - Southwestern",
+        "options": [
+          {
+            "value": "nestramsko_kostenarski",
+            "label": "Nestram-Kostenar"
+          },
+          {
+            "value": "goricki",
+            "label": "Gorica (Korcha)"
+          },
+          {
+            "value": "kosturski",
+            "label": "Kostur"
+          }
+        ]
+      },
+      {
+        "label": "Eastern and Southern - Southeastern",
+        "options": [
+          {
+            "value": "solunsko_vodenski",
+            "label": "Thessaloniki-Voden"
+          },
+          {
+            "value": "sersko_dramsko",
+            "label": "Serres-Drama-Langadas-Nevrokop"
+          }
+        ]
+      }
+    ],
+    "dialectCopy": {
+      "standard": "Standard Macedonian",
+      "empty": "-"
+    },
+    "dialectLabel": "__DERIVED_FUNCTION__:dialectLabel",
+    "contributeIntroCopy": {
+      "paragraphs": [
+        "Every paper, essay, seminar project, bachelor's, master's, or doctoral thesis, or original text stored on your computer can gain new value. By sharing it, you help create digital resources that preserve, develop, and promote the Macedonian language.",
+        "Upload your materials as a PDF or plain text and help increase the Macedonian language's digital presence."
+      ],
+      "closing": "Donate today. Every word matters."
+    },
+    "contributePageCopy": {
+      "title": "Choose how you want to contribute"
+    },
+    "errorCopy": {
+      "network": "Network error. Try again.",
+      "textLoadFailed": "Could not load the text.",
+      "throttledGeneric": "Too many requests in a short period. Wait a moment and try again.",
+      "checkScanned": {
+        "claimFailed": "Could not reserve the task.",
+        "loadFailed": "Could not load the request.",
+        "saveFailed": "Could not save.",
+        "submitFailed": "Could not submit.",
+        "cancelFailed": "Could not cancel.",
+        "pageImageFailed": "Could not load the page image."
+      },
+      "ocr": {
+        "sessionGone": "The session no longer exists or has ended."
+      },
+      "rawText": {
+        "noFiles": "Select at least one file.",
+        "uploadFailed": "Upload failed."
+      },
+      "auth": {
+        "registrationFailed": "Registration failed.",
+        "resetRequestFailed": "Could not request a reset.",
+        "resetLinkInvalid": "The link is invalid or has expired.",
+        "confirmLinkInvalid": "The confirmation link is invalid or has expired.",
+        "resendFailed": "Could not send the link again.",
+        "setEmailFailed": "Could not set the email.",
+        "setPasswordFailed": "Could not set the password.",
+        "changePasswordFailed": "Could not change the password.",
+        "changeUsernameFailed": "Could not change the username.",
+        "skipFailed": "Could not skip this step.",
+        "linkFailed": "Could not connect the account.",
+        "unlinkFailed": "Could not disconnect the account.",
+        "facebookLoginFailed": "Facebook sign-in failed.",
+        "facebookPermissionDenied": "Permission was not granted.",
+        "facebookUnavailable": "Facebook is unavailable.",
+        "usernameEmpty": "The username cannot be empty.",
+        "passwordsMismatch": "The passwords do not match."
+      },
+      "profile": {
+        "submissionsLoadFailed": "Could not load donations.",
+        "downloadFailed": "Download failed.",
+        "audioLoadFailed": "Could not load the audio.",
+        "imagesLoadFailed": "Could not load the images.",
+        "deleteFailed": "Could not delete the item.",
+        "setMunicipalityFailed": "Could not save the municipality."
+      },
+      "groups": {
+        "loadFailed": "Could not load groups.",
+        "createFailed": "Could not create the group.",
+        "renameFailed": "Could not rename the item.",
+        "deleteFailed": "Could not delete the group.",
+        "inviteFailed": "Could not send the invitation.",
+        "leaveFailed": "Could not leave the group.",
+        "kickFailed": "Could not remove the member.",
+        "joinFailed": "Could not join the group."
+      },
+      "organizations": {
+        "loadFailed": "Could not load organizations.",
+        "createFailed": "Could not create the organization.",
+        "renameFailed": "Could not rename the item.",
+        "deleteFailed": "Could not delete the organization.",
+        "inviteFailed": "Could not send the invitation.",
+        "leaveFailed": "Could not leave the organization.",
+        "kickFailed": "Could not remove the member.",
+        "joinFailed": "Could not join the organization."
+      },
+      "review": {
+        "loadFailed": "Could not load a donation for review.",
+        "submitFailed": "Could not submit the review.",
+        "mediaFailed": "Could not load the content."
+      },
+      "upload": {
+        "totalTooBig": "The total size ({size}) exceeds the {limit} limit.",
+        "tooManyImages": "You can upload up to {max} images (you selected {picked}).",
+        "audioTooBig": "The audio recording ({size}) exceeds the {limit} limit.",
+        "badSourceTextExt": "Only PDF, PNG, JPG, and JPEG files are allowed (you selected “{name}”).",
+        "sourceTextTooBig": "The file ({size}) exceeds the {limit} limit.",
+        "avatarBadType": "Only JPG and PNG images are allowed.",
+        "avatarTooBig": "The image ({size}) exceeds the {limit} limit.",
+        "avatarLoadFailed": "Could not load the image.",
+        "avatarFailed": "Image upload failed."
+      }
+    },
+    "extensionCopy": {
+      "metaTitle": "Connect the extension",
+      "metaDescription": "Connect the Vezilka extension to donate Macedonian text while you browse.",
+      "title": "Connect the extension",
+      "intro": "Allow the extension to donate on your behalf. Donations are recorded on your profile and earn points.",
+      "loadingSession": "Checking your session…",
+      "needLogin": "Sign in to connect the extension.",
+      "loginCta": "Sign in",
+      "authorizeCta": "Authorize and connect",
+      "authorizing": "Connecting…",
+      "success": "The extension is connected. You can close this window.",
+      "errorInvalidRequest": "The connection request is invalid or has expired.",
+      "errorNotAllowed": "This extension is not approved for connection.",
+      "errorGeneric": "Connection failed. Try again."
+    },
+    "groupsCopy": {
+      "hubTitle": "Your groups",
+      "empty": "You are not a member of any groups yet.",
+      "create": "Create group",
+      "createPlaceholder": "Group name",
+      "createSubmit": "Create",
+      "join": "Join",
+      "joinSearchPlaceholder": "Search groups by name…",
+      "joinPrompt": "Enter a name to search for groups.",
+      "joinSearching": "Searching…",
+      "joinEmpty": "No groups found.",
+      "joinSubmit": "Join",
+      "joining": "Joining…",
+      "alreadyMember": "Member",
+      "back": "Back to groups",
+      "members": "Members",
+      "membersCount": "{n} {n, select, 1 {member} other {members}}",
+      "pointsLabel": "Points",
+      "rank": "#{n}",
+      "tabs": {
+        "info": "Information",
+        "donations": "Donations"
+      },
+      "roles": {
+        "owner": "Owner",
+        "member": "Member"
+      },
+      "changeAvatar": "Change image",
+      "rename": "Rename",
+      "renameSubmit": "Save",
+      "delete": "Delete group",
+      "deleteConfirm": "Are you sure? The group will be permanently deleted for all members.",
+      "leave": "Leave",
+      "leaveConfirm": "Do you want to leave this group?",
+      "kick": "Remove from group",
+      "kickConfirm": "Do you want to remove “{username}” from the group?",
+      "inviteHeading": "Invite a member",
+      "invitePlaceholder": "Username or email",
+      "invite": "Invite",
+      "inviteSuccess": "The membership invitation has been sent to the selected user.",
+      "donationsAll": "All",
+      "donationsEmpty": "There are no donations to display.",
+      "filterMember": "Member",
+      "filterModality": "Donation type",
+      "allMembers": "All members",
+      "allModalities": "All types",
+      "modalities": {
+        "audio": "Audio",
+        "handwritten": "Handwriting",
+        "ocr": "Scanned documents",
+        "scanned_checks": "Scanned document corrections",
+        "raw_text": "Donated digital texts"
+      },
+      "cancel": "Cancel"
+    },
+    "notificationsCopy": {
+      "ariaLabel": "Notifications",
+      "title": "Notifications",
+      "empty": "You have no new notifications.",
+      "inviteLine": "You have been invited to the group “{groupName}.”",
+      "accept": "Accept",
+      "decline": "Decline"
+    },
+    "homeCopy": {
+      "hero": {
+        "title": "Let us preserve the Macedonian language for ourselves, our children, and our future",
+        "subtitle": "The Macedonian language lives in our books, manuscripts, letters, dialects, and speech. With Vezilka, everyone can help make these treasures available in the digital world.",
+        "ctaPrimary": "DONATE",
+        "ctaSecondary": "Learn more"
+      },
+      "stats": {
+        "contributors": "Contributors",
+        "digitized_pages": "Donated text pages",
+        "documents": "Donated documents",
+        "audio_recordings": "Donated voice recordings",
+        "words_read": "Words read"
+      },
+      "howTo": {
+        "title": "How can you donate?"
+      },
+      "finalCta": {
+        "title": "Every word matters. Every donation is valuable.",
+        "body": "Join the community preserving the Macedonian language. Your donation will become a legacy for future generations.",
+        "button": "Join now"
+      }
+    },
+    "TERMS_VERSION": "2026-06-23",
+    "PRIVACY_VERSION": "2026-06-23",
+    "termsCopy": {
+      "title": "Terms of Use",
+      "sections": [
+        {
+          "title": "1. Introduction",
+          "paragraphs": [
+            "Welcome to the Vezilka platform, a project of the Faculty of Computer Science and Engineering (FCSE) at Ss. Cyril and Methodius University in Skopje, with its registered office at 16 Rugjer Boshkovikj Street, Skopje, Republic of North Macedonia, contact telephone 02/3070 377, website: www.finki.ukim.mk",
+            "By using the platform, opening an account, or submitting a contribution, you confirm that you understand and accept these Terms."
+          ]
+        },
+        {
+          "title": "2. Purpose of the platform",
+          "paragraphs": [
+            "Vezilka is a platform for preserving, digitizing, and developing the Macedonian language. Community contributions create language resources that may be used for education, research, digital archives, language technologies, and artificial intelligence systems."
+          ]
+        },
+        {
+          "title": "3. Types of contributions",
+          "paragraphs": [
+            "Contributions may include text, corrections to automatically recognized text, transcriptions, handwriting, scanned documents, photographs of documents, audio recordings, dialect information, or other language materials submitted voluntarily through the platform."
+          ]
+        },
+        {
+          "title": "4. Copyright and permission to use",
+          "paragraphs": [
+            "By submitting a contribution, you confirm that you are the author of the material, that you own the necessary copyright, or that you have clear permission from the rights holder to submit the material to Vezilka.",
+            "By submitting a contribution, you grant Vezilka a non-exclusive, royalty-free license to store, process, review, adapt, publish, include in datasets, and use the contribution for the purposes described in these Terms.",
+            "Data is retained for as long as necessary for the purposes described in this Policy, while an active user account exists, for operation of the platform, preservation of accepted language resources, research and archival purposes, or while there is a legal basis for retaining it."
+          ]
+        },
+        {
+          "title": "5. Publicly available datasets",
+          "paragraphs": [
+            "Accepted contributions may become part of a publicly available or open Macedonian-language dataset. Such datasets may be made available to researchers, educational institutions, public organizations, developers, and other users in accordance with platform rules and applicable law.",
+            "Where reasonably possible, Vezilka will seek not to publish personal data linked to your profile together with the contribution, unless you have chosen public recognition or such publication is clearly stated."
+          ]
+        },
+        {
+          "title": "6. Use for artificial intelligence",
+          "paragraphs": [
+            "Donated data may be used to develop, train, test, evaluate, and improve language technologies and artificial intelligence models, including speech recognition, handwriting recognition, text processing, search, translation, and other tools related to the Macedonian language.",
+            "By submitting your contribution, you confirm that you understand that your donation may be used to support the development and improvement of technologies and related solutions for processing the Macedonian language."
+          ]
+        },
+        {
+          "title": "7. Prohibited content",
+          "paragraphs": [
+            "You must not submit content that is unlawful, offensive, defamatory, confidential, or private in nature, or content belonging to third parties without their prior consent or another appropriate legal basis.",
+            "Do not submit national identification numbers, addresses, telephone numbers, medical data, financial data, identification documents, private correspondence, or other sensitive information."
+          ]
+        },
+        {
+          "title": "8. Anonymous contributions and user accounts",
+          "paragraphs": [
+            "Vezilka may allow contributions without an account. Anonymous contributions are valued, but they may not always be linked to you for points, contribution history, or public acknowledgment.",
+            "If you open an account, the platform may link your contribution to your profile for purposes such as review, donation status, points, the leaderboard, and communication with you."
+          ]
+        },
+        {
+          "title": "9. Reviewing and removing content",
+          "paragraphs": [
+            "Vezilka may review, reject, modify, anonymize, or remove a contribution if it is suspected of violating these Terms, the law, copyright, third-party privacy, or the purposes of the platform."
+          ]
+        },
+        {
+          "title": "10. Accuracy and availability",
+          "paragraphs": [
+            "Vezilka does not guarantee the absolute accuracy of automatically recognized text, transcriptions, or other results generated through the platform. The aim is to improve the quality, accuracy, and usability of digitized materials through community contributions.",
+            "The platform may occasionally be unavailable because of maintenance, technical issues, or upgrades."
+          ]
+        },
+        {
+          "title": "11. Changes to the Terms",
+          "paragraphs": [
+            "Vezilka may update these Terms when necessary. The new version will be published on the platform. Continuing to use the platform after changes are published means that you accept the updated Terms."
+          ]
+        }
+      ],
+      "contact": {
+        "title": "12. Contact",
+        "prefix": "For questions about these Terms, contact us at",
+        "email": "doniraj@vezilka.ai"
+      }
+    },
+    "privacyCopy": {
+      "title": "Privacy Policy",
+      "sections": [
+        {
+          "title": "1. Introduction",
+          "paragraphs": [
+            "Vezilka is a project of the Faculty of Computer Science and Engineering (FCSE) at Ss. Cyril and Methodius University in Skopje, with its registered office at 16 Rugjer Boshkovikj Street, Skopje, Republic of North Macedonia, contact telephone 02/3070 377, website: www.finki.ukim.mk",
+            "This Policy explains what data we collect, how we use it, who may have access to it, and what rights you have."
+          ]
+        },
+        {
+          "title": "2. Data we collect",
+          "paragraphs": [
+            "If you open an account, we may collect your full name, username, email, password in a protected form, profile information, points, contribution status, and technical information needed to operate the platform.",
+            "When you submit a contribution, we store the contribution itself, such as text, an audio recording, handwriting, a scanned document, a photograph, a correction, a transcription, or other language material. We may also store information you provide, such as dialect, region, material type, or description.",
+            "Some contributions do not require an account. However, anonymously submitted content may still contain personal data if you include it in text, a document, an image, or an audio recording."
+          ]
+        },
+        {
+          "title": "3. Purposes for using data",
+          "paragraphs": [
+            "Data is used to operate the platform, review and process contributions, manage profiles, display points, communicate with users, inform the public, maintain security, prevent abuse, and improve the service.",
+            "Accepted contributions may be used to create publicly available or open Macedonian-language datasets and for education, research, digital archives, language technology development, and the training, testing, and improvement of artificial intelligence models."
+          ]
+        },
+        {
+          "title": "4. Public release of contributions",
+          "paragraphs": [
+            "Accepted contributions may be published or included in datasets available to the public, researchers, educational institutions, developers, and other users. Depending on the contribution type, this may include text, corrected text, transcriptions, audio recordings, handwriting, or other materials.",
+            "Before public release, Vezilka will seek to separate data from the user account where reasonably possible. However, some content, such as audio recordings or scanned documents, may itself contain information through which a person can be identified.",
+            "Locations where data contributed to Vezilka may be published include the Vezilka website, social networks, reports, newsletters, and media."
+          ]
+        },
+        {
+          "title": "5. Audio recordings and handwriting",
+          "paragraphs": [
+            "Audio recordings may contain your voice. A voice may be personal data because, in some cases, it can identify a person. By submitting an audio contribution, you confirm that you understand that the recording may be used for language resources, research, and the development of speech and AI technologies.",
+            "Handwriting and scanned documents may contain names, signatures, addresses, or other personal information. Do not submit materials containing another person's personal data without their permission."
+          ]
+        },
+        {
+          "title": "6. Who has access to data",
+          "paragraphs": [
+            "Authorized administrators, researchers, and technical staff associated with Vezilka may access user data only when needed for operation, review, security, or development of the platform.",
+            "Datasets created from accepted contributions may be made available for broader use in accordance with the platform's purposes, Terms of Use, and applicable law.",
+            "Your personal data is not sold and is not used for profiling or advertising targeting."
+          ]
+        },
+        {
+          "title": "7. Legal basis and consent",
+          "paragraphs": [
+            "Personal data is processed on the basis of its voluntary provision by the data subject, which is necessary to provide and use the platform. A legitimate interest in maintaining the service's security, stability, and quality also supports compliance with applicable legal obligations.",
+            "For certain activities, such as submitting a contribution, public inclusion in a dataset, or use for developing and training AI models, we may request your explicit consent through a checkbox."
+          ]
+        },
+        {
+          "title": "8. Data retention",
+          "paragraphs": [
+            "Data is retained for as long as necessary for the purposes described in this Policy, while an active user account exists, for operation of the platform, preservation of accepted language resources, research and archival purposes, or while there is a legal basis for retaining it.",
+            "If you delete your account, profile-related data may be deleted or deactivated. Contributions already accepted, processed, anonymized, or included in a dataset may remain available without a direct link to your account unless the law requires otherwise."
+          ]
+        },
+        {
+          "title": "9. Transfer of personal data",
+          "paragraphs": [
+            "Personal data may be transferred or made available to third parties only when necessary to fulfill the purposes for which it was collected, to use and maintain the platform, to provide technical support, to meet contractual or legal obligations, or where another appropriate legal basis exists under applicable personal data protection law."
+          ]
+        },
+        {
+          "title": "10. Security",
+          "paragraphs": [
+            "Appropriate technical and organizational measures are taken to maintain the confidentiality, integrity, and protection of personal data. Passwords are not stored in readable form, and communication with the platform is protected through modern security mechanisms and relevant technical standards.",
+            "Despite these measures, no information system can guarantee absolute security. Data subjects should therefore avoid submitting sensitive, confidential, or strictly private information through the platform unless it is necessary and appropriately covered by the intended use."
+          ]
+        },
+        {
+          "title": "11. Your rights",
+          "paragraphs": [
+            "Under applicable personal data protection law, a data subject may exercise rights related to processing, including the rights of access, rectification, erasure, restriction of processing, data portability, and objection to certain processing activities.",
+            "Where processing is based on consent, you have the right to withdraw that consent.",
+            "Withdrawal of consent does not affect processing carried out before the withdrawal. In some cases, contributions already published, anonymized, aggregated, or included in a dataset may not be fully retractable."
+          ]
+        },
+        {
+          "title": "12. Minors",
+          "paragraphs": [
+            "If you are a minor, use the platform only with the knowledge and permission of a parent or legal guardian. Vezilka may reject or remove contributions suspected of having been submitted without the required consent."
+          ]
+        },
+        {
+          "title": "13. Changes to the Policy",
+          "paragraphs": [
+            "This Policy may be updated from time to time. The new version will be published on the platform, and significant changes may be highlighted separately."
+          ]
+        }
+      ],
+      "contact": {
+        "title": "14. Contact",
+        "prefix": "For questions, requests, or withdrawal of consent, contact us at",
+        "email": "doniraj@vezilka.ai"
+      }
+    },
+    "legalTranslationNoticeCopy": {
+      "text": "This English translation is provided for convenience. If it differs from the Macedonian version, the Macedonian version governs."
+    },
+    "localePickerCopy": {
+      "label": "Language",
+      "open": "Select language",
+      "current": "Current language: {locale}"
+    },
+    "pageMeta": {
+      "/g/[id]": {
+        "title": "Group"
+      },
+      "/o/[id]": {
+        "title": "Organization"
+      },
+      "/u/[username]": {
+        "title": "Profile"
+      },
+      "/connect-extension": {
+        "title": "Connect the extension",
+        "description": "Connect the Vezilka extension to donate Macedonian text while you browse."
+      },
+      "/donate-text": {
+        "title": "Donate text",
+        "description": "Upload your own original text in any format: PDF, Word, or photos. We will process it and include it in the corpus."
+      },
+      "/donate-audio": {
+        "title": "Donate your voice",
+        "description": "Read a short Macedonian text aloud. Your recording helps technology understand our speech better."
+      },
+      "/check-text": {
+        "title": "Check text",
+        "description": "Help us check and, where needed, correct texts from our corpus."
+      },
+      "/ocr": {
+        "title": "Donate and check text",
+        "description": "Upload a scanned document. The system will recognize the text, and you can correct any errors and download it as a digital PDF."
+      },
+      "/donate-handwriting": {
+        "title": "Donate handwriting",
+        "description": "Help make old letters, notes, and handwritten documents readable, searchable, and preserved for future generations."
+      },
+      "/contribute": {
+        "title": "Contribute",
+        "description": "Seven ways to help preserve the Macedonian language: donate text, audio recordings, handwriting, or scanned documents, or help review them."
+      },
+      "/login": {
+        "title": "Sign in",
+        "description": "Sign in to Vezilka to continue donating and track your donations."
+      },
+      "/register": {
+        "title": "Registration",
+        "description": "Create a Vezilka account and join the community preserving the Macedonian language."
+      },
+      "/forgot-password": {
+        "title": "Forgot password",
+        "description": "Enter your email and we will send you a reset link."
+      },
+      "/reset-password": {
+        "title": "Reset password",
+        "description": "Enter a new password for your account."
+      },
+      "/check-your-email": {
+        "title": "Check your inbox",
+        "description": "We sent a confirmation link to your email."
+      },
+      "/confirm-email": {
+        "title": "Email confirmation",
+        "description": "Confirm your email to activate your Vezilka account."
+      },
+      "/complete-signup": {
+        "title": "Just one more step",
+        "description": "Welcome to Vezilka! Add an email so you can recover your account if Facebook becomes unavailable."
+      },
+      "/profile": {
+        "title": "Profile",
+        "description": "Your donations, points, and account settings."
+      },
+      "/profile/add-email": {
+        "title": "Add email",
+        "description": "Add an email to your account for notifications and account recovery."
+      },
+      "/about": {
+        "title": "About Vezilka",
+        "description": "Vezilka is a community initiative preserving the Macedonian language in the digital age by digitizing texts, handwriting, and audio recordings."
+      },
+      "/mission": {
+        "title": "Mission",
+        "description": "Why Vezilka exists: to preserve the Macedonian language in the digital age and make it available to modern language technologies."
+      },
+      "/partners": {
+        "title": "Partners",
+        "description": "The institutes, universities, and organizations working with Vezilka to preserve the Macedonian language."
+      },
+      "/contact": {
+        "title": "Contact",
+        "description": "Contact the Vezilka team with questions, suggestions, or partnership proposals related to preserving the Macedonian language."
+      },
+      "/check-donations": {
+        "title": "Review donated content",
+        "description": "Help review donated content through community moderation that complements administrator review."
+      },
+      "/tutorial": {
+        "title": "Guide",
+        "description": "How to donate text, handwriting, or audio recordings to Vezilka: a step-by-step guide for new users."
+      },
+      "/terms": {
+        "title": "Terms of Use",
+        "description": "Terms for using the Vezilka platform to donate Macedonian text, handwriting, and audio recordings."
+      },
+      "/privacy": {
+        "title": "Privacy Policy",
+        "description": "How Vezilka collects, processes, and protects the personal data of users and donors."
+      },
+      "/leaderboard": {
+        "title": "Donor leaderboard",
+        "description": "A leaderboard of the leading Macedonian-language donors. Donate to appear on it."
+      }
+    },
+    "onboardingCopy": {
+      "title": "Complete your profile",
+      "intro": "Add this information to help us provide a better contribution experience. All fields are optional.",
+      "emailHeading": "Email",
+      "emailNote": "Add an email so you can recover your account and receive notifications.",
+      "municipalityHeading": "Municipality",
+      "municipalityPlaceholder": "Select a municipality",
+      "groupsHeading": "Groups",
+      "organizationsHeading": "Organizations",
+      "searchPlaceholder": "Search or create…",
+      "createOption": "Create “{name}”",
+      "membersCount": "{n} {n, select, 1 {member} other {members}}",
+      "joinedHeading": "Joined:",
+      "finish": "Finish",
+      "skip": "Skip for later",
+      "saving": "Saving…"
+    },
+    "organizationsCopy": {
+      "hubTitle": "Your organizations",
+      "empty": "You are not a member of any organizations yet.",
+      "create": "Create organization",
+      "createPlaceholder": "Organization name",
+      "createSubmit": "Create",
+      "join": "Join",
+      "joinSearchPlaceholder": "Search organizations by name…",
+      "joinPrompt": "Enter a name to search for organizations.",
+      "joinSearching": "Searching…",
+      "joinEmpty": "No organizations found.",
+      "joinSubmit": "Join",
+      "joining": "Joining…",
+      "alreadyMember": "Member",
+      "back": "Back to organizations",
+      "members": "Members",
+      "membersCount": "{n} {n, select, 1 {member} other {members}}",
+      "pointsLabel": "Points",
+      "rank": "#{n}",
+      "tabs": {
+        "info": "Information",
+        "donations": "Donations"
+      },
+      "roles": {
+        "owner": "Owner",
+        "member": "Member"
+      },
+      "changeAvatar": "Change image",
+      "rename": "Rename",
+      "renameSubmit": "Save",
+      "delete": "Delete organization",
+      "deleteConfirm": "Are you sure? The organization will be permanently deleted for all members.",
+      "leave": "Leave",
+      "leaveConfirm": "Do you want to leave this organization?",
+      "kick": "Remove from organization",
+      "kickConfirm": "Do you want to remove “{username}” from the organization?",
+      "inviteHeading": "Invite a member",
+      "invitePlaceholder": "Username or email",
+      "invite": "Invite",
+      "inviteSuccess": "The membership invitation has been sent to the selected user.",
+      "donationsAll": "All",
+      "donationsEmpty": "There are no donations to display.",
+      "filterMember": "Member",
+      "filterModality": "Donation type",
+      "allMembers": "All members",
+      "allModalities": "All types",
+      "modalities": {
+        "audio": "Audio",
+        "handwritten": "Handwriting",
+        "ocr": "Scanned documents",
+        "scanned_checks": "Scanned document corrections",
+        "raw_text": "Donated digital texts"
+      },
+      "cancel": "Cancel"
+    },
+    "orgNotificationsCopy": {
+      "inviteLine": "You have been invited to the organization “{organizationName}.”",
+      "sectionGroups": "Groups",
+      "sectionOrganizations": "Organizations"
+    },
+    "leaderboardCopy": {
+      "title": "Donor leaderboard",
+      "avatarAlt": "{hasName, select, yes {Profile picture of {username}} other {User profile picture}}",
+      "pickType": "Select a donation type:",
+      "tabs": {
+        "all": "Total",
+        "audio": "Audio",
+        "handwritten": "Handwriting",
+        "ocr": "Scanned documents",
+        "scanned_text": "Scanned document corrections",
+        "raw_text": "Donated digital texts"
+      },
+      "podium": {
+        "first": "First place",
+        "second": "Second place",
+        "third": "Third place"
+      },
+      "yourPosition": "Your position",
+      "you": "You",
+      "pointsWord": "points",
+      "loading": "Loading rankings...",
+      "loadFailed": "Could not load rankings.",
+      "scopeDonors": "Donors",
+      "scopeGroups": "Groups",
+      "scopeOrganizations": "Organizations",
+      "pickPeriod": "Select a time period:",
+      "periods": {
+        "all": "Total",
+        "today": "Today",
+        "week": "Last week",
+        "month": "Last month"
+      },
+      "yourGroup": "Your group",
+      "yourOrganization": "Your organization",
+      "membersWord": "{n} {n, select, 1 {member} other {members}}",
+      "groupsEmpty": "There are no groups yet.",
+      "viewProfile": "View profile",
+      "viewGroup": "View group",
+      "viewOrganization": "View organization",
+      "close": "Close"
+    },
+    "publicProfileCopy": {
+      "notFound": "User not found.",
+      "loading": "Loading…",
+      "pointsHeading": "Points",
+      "pointsTotal": "Total points",
+      "organizationsHeading": "Organizations",
+      "organizationsEmpty": "This user is not a member of any organizations.",
+      "groupsHeading": "Groups",
+      "groupsEmpty": "This user is not a member of any groups.",
+      "avatarAlt": "{hasName, select, yes {Profile picture of {username}} other {User profile picture}}"
+    },
+    "publicGroupCopy": {
+      "loading": "Loading…",
+      "notFound": "Group not found.",
+      "membersHeading": "Members",
+      "pointsHeading": "Points",
+      "pointsTotal": "Total points",
+      "avatarAlt": "{hasName, select, yes {Picture of the group {name}} other {Group picture}}"
+    },
+    "publicOrgCopy": {
+      "loading": "Loading…",
+      "notFound": "Organization not found.",
+      "membersHeading": "Members",
+      "pointsHeading": "Points",
+      "pointsTotal": "Total points",
+      "avatarAlt": "{hasName, select, yes {Picture of the organization {name}} other {Organization picture}}"
+    },
+    "aboutCopy": {
+      "title": "About Vezilka",
+      "logoAlt": "Vezilka",
+      "leadStrong": "Vezilka",
+      "leadRest": "is a community initiative preserving the Macedonian language in the digital age. It connects people, knowledge, and technology to create something lasting: a living, open, and accessible digital collection of Macedonian text, speech, and handwriting.",
+      "paragraphs": [
+        "The name Vezilka is inspired by the Macedonian embroidery tradition. Just as every thread has its place and meaning, every contribution, whether a word, a recording, or a page, becomes part of a larger picture of our language, culture, and future.",
+        "Our goal is for the Macedonian language to be present and understood in the modern digital world: in search engines, educational tools, voice systems, and future language technologies. This requires authentic Macedonian materials, including books, handwriting, speech, dialects, and texts created by people who live the language.",
+        "We believe preserving a language is not a task only for institutions or experts. It is a shared effort. Pupils, students, teachers, researchers, members of the diaspora, Macedonian-language enthusiasts, and every citizen can help.",
+        "With Vezilka, the Macedonian language does not remain only in the past. We carry it forward with dignity, in a modern form, ready for the generations to come."
+      ],
+      "quote": "“Where the Macedonian word lives, Macedonia lives too.”",
+      "values": [
+        {
+          "title": "Working together",
+          "desc": "Everyone can add their own thread to the great digital embroidery."
+        },
+        {
+          "title": "Open knowledge",
+          "desc": "We create resources that serve education, research, and the public interest."
+        }
+      ]
+    },
+    "missionCopy": {
+      "heroTitle": "Our mission: for the Macedonian language to thrive in the digital future",
+      "heroSubtitle": "Vezilka is a community platform for preserving and digitizing the Macedonian language through text, speech, and handwriting. Together, we are building an open language resource for future generations, researchers, education, and technology.",
+      "problemTitle": "The challenge",
+      "problemParagraphs": [
+        "Much of the Macedonian language's richness still lives in printed books, old newspapers, archival documents, handwritten letters, and people's everyday speech.",
+        "If these materials are not digitized, they remain difficult to access and almost invisible to modern tools such as search engines, voice assistants, and language models."
+      ],
+      "handwritingAlt": "Handwriting",
+      "solutionTitle": "Our solution",
+      "solutionParagraphs": [
+        "Vezilka enables everyone to help by reading short texts aloud, transcribing handwriting, or checking automatically recognized text from scanned pages.",
+        "Each contribution creates a larger, more diverse, and more open digital corpus of the Macedonian language, a resource for education, research, and language technology development."
+      ],
+      "whyTitle": "Why does it matter?",
+      "impactItems": [
+        {
+          "title": "Preservation",
+          "desc": "The language, handwriting, and old texts gain a permanent digital home."
+        },
+        {
+          "title": "Education",
+          "desc": "Pupils, students, and teachers gain access to richer language materials."
+        },
+        {
+          "title": "Research",
+          "desc": "Linguists and researchers gain open data for analyzing the Macedonian language."
+        },
+        {
+          "title": "Technology",
+          "desc": "The data helps future search engines, AI tools, and voice systems understand Macedonian better."
+        }
+      ],
+      "ctaTitle": "Join Vezilka",
+      "ctaBody": "You do not need to be an expert to help. One read paragraph, one transcribed line, or one checked page can become part of the largest open digital collection of the Macedonian language.",
+      "ctaButton": "Start contributing"
+    },
+    "underConstructionCopy": {
+      "title": "This page is under construction"
+    },
+    "partnersCopy": {
+      "title": "Partners",
+      "lead": "We are building Vezilka together with institutions and organizations that believe in open resources for the Macedonian language.",
+      "logos": {
+        "ukim": "Ss. Cyril and Methodius University in Skopje",
+        "finki": "Faculty of Computer Science and Engineering (FCSE)",
+        "mdt": "Ministry of Digital Transformation"
+      },
+      "supportButton": "Would you like to support this initiative?",
+      "support": {
+        "dialogTitle": "Support Vezilka",
+        "dialogIntro": "Tell us how you would like to support this initiative through cooperation, resources, data, or ideas. We will contact you at the email provided."
+      }
+    },
+    "checkDonationsCopy": {
+      "body": "We are still working on this feature. Soon, you will be able to help review content donated by other users."
+    },
+    "contactCopy": {
+      "title": "Contact",
+      "email": "doniraj@vezilka.ai",
+      "location": "Skopje, North Macedonia",
+      "nameLabel": "Full name",
+      "namePlaceholder": "Full name",
+      "emailLabel": "Email",
+      "emailPlaceholder": "user@example.com",
+      "messageLabel": "Message",
+      "messagePlaceholder": "Write your message...",
+      "submit": "Send",
+      "submitting": "Sending...",
+      "successTitle": "Message sent",
+      "successBody": "Thank you for contacting us. We will reply to the provided email as soon as possible.",
+      "errors": {
+        "rateLimit": "Too many attempts. Try again later.",
+        "sendFailed": "Could not send the message. Try again."
+      }
+    },
+    "notFoundCopy": {
+      "title": "Page not found",
+      "body": "The page you are looking for does not exist or has moved.",
+      "home": "Home"
+    },
+    "tutorialCopy": {
+      "title": "Guide",
+      "intro": "Vezilka is made for everyone who wants to help preserve the Macedonian language. You do not need technical knowledge. Choose a way to donate and follow the simple steps.",
+      "videoMode": "Video guide",
+      "textMode": "Written guide",
+      "types": {
+        "audio": "Audio donations",
+        "handwriting": "Handwriting donations",
+        "ocr": "Document scanning",
+        "donateText": "Digital texts",
+        "checkText": "Text checking"
+      },
+      "pickType": "Select a donation type:",
+      "videoFallback": "Is the video not displaying correctly?",
+      "videoFallbackLink": "Open it on YouTube"
+    },
+    "TUTORIALS": {
+      "audio": {
+        "title": "Donate your voice",
+        "videoUrl": "https://www.youtube.com/watch?v=0u99BkUgK68",
+        "videoEmbed": "https://www.youtube.com/embed/0u99BkUgK68",
+        "steps": [
+          {
+            "step": "1",
+            "title": "Open the audio donation page",
+            "description": "Go to the Donate Audio page. You will receive a short Macedonian text to read aloud. If the text does not suit you, choose another one or enter and read your own text."
+          },
+          {
+            "step": "2",
+            "title": "Prepare to record",
+            "description": "Record in a quiet room without music or loud background noise. Allow microphone access when the browser asks."
+          },
+          {
+            "step": "3",
+            "title": "Read clearly and naturally",
+            "description": "Select Start Recording and read at a natural pace, as if reading to another person. Do not rush, and pronounce every word clearly."
+          },
+          {
+            "step": "4",
+            "title": "Listen to the recording",
+            "description": "After recording, listen to check that the sound is clear. Record again if there is a mistake, interruption, or too much noise."
+          },
+          {
+            "step": "5",
+            "title": "Submit the donation",
+            "description": "When you are satisfied with the recording, select Submit. After review, your contribution will become part of the digital collection of Macedonian speech."
+          }
+        ]
+      },
+      "handwriting": {
+        "title": "Donate handwriting",
+        "videoUrl": "https://www.youtube.com/watch?v=fC4glxiEsf0",
+        "videoEmbed": "https://www.youtube.com/embed/fC4glxiEsf0",
+        "steps": [
+          {
+            "step": "1",
+            "title": "Open the handwriting page",
+            "description": "Go to the Donate Handwriting page. You can copy a provided text, enter Macedonian text that you will write by hand, or upload a document containing the same text."
+          },
+          {
+            "step": "2",
+            "title": "Write legibly",
+            "description": "Use clean paper and a dark pen. Write clearly with enough space between lines so the text is easy to read."
+          },
+          {
+            "step": "3",
+            "title": "Photograph or scan the page",
+            "description": "Keep the entire page in frame. Avoid shadows, cropped edges, and blur. Make sure the page is well lit."
+          },
+          {
+            "step": "4",
+            "title": "Upload the image",
+            "description": "Upload the photograph or scan. If you have multiple pages, add them in the correct order."
+          },
+          {
+            "step": "5",
+            "title": "Submit the handwriting",
+            "description": "Select Submit. After review, your handwriting will help preserve and recognize Macedonian handwritten texts more effectively in the future."
+          }
+        ]
+      },
+      "ocr": {
+        "title": "Check a scanned document",
+        "videoUrl": "https://www.youtube.com/watch?v=Rw3VEbMVNss",
+        "videoEmbed": "https://www.youtube.com/embed/Rw3VEbMVNss",
+        "steps": [
+          {
+            "step": "1",
+            "title": "Open the document page",
+            "description": "Go to the document scanning page. Choose whether the text uses Cyrillic or Latin script to help the system read it."
+          },
+          {
+            "step": "2",
+            "title": "Upload a clear document",
+            "description": "Upload a PDF, scanned page, or photograph. The text should be clear, straight, and well lit."
+          },
+          {
+            "step": "3",
+            "title": "Wait for the text to be recognized",
+            "description": "The system will try to read the document automatically. This may take a little time, especially for multiple pages."
+          },
+          {
+            "step": "4",
+            "title": "Check the result",
+            "description": "Review the recognized text and correct errors. Pay particular attention to names, numbers, similar-looking letters, and punctuation."
+          },
+          {
+            "step": "5",
+            "title": "Save if you want to continue later",
+            "description": "If you cannot finish now, save your progress as a draft and continue later from your profile."
+          },
+          {
+            "step": "6",
+            "title": "Finish and download the document",
+            "description": "When you finish checking, select Finish. You will receive a searchable PDF, and your work will help make old texts available digitally."
+          }
+        ]
+      },
+      "donateText": {
+        "title": "Donate text",
+        "videoUrl": "https://www.youtube.com/watch?v=uQhkZMSgDwo",
+        "videoEmbed": "https://www.youtube.com/embed/uQhkZMSgDwo",
+        "steps": [
+          {
+            "step": "1",
+            "title": "Open the text donation page",
+            "description": "Go to the Donate Text page. You can upload original texts you own, such as papers, essays, seminar projects, theses, or other documents."
+          },
+          {
+            "step": "2",
+            "title": "Choose the files",
+            "description": "Drag files into the area or select them from your device. PDF and Word documents and photographs (JPG, PNG, TIFF) are accepted."
+          },
+          {
+            "step": "3",
+            "title": "Check them before submitting",
+            "description": "Check that you added every needed file and remove any you do not need. You can upload multiple documents in one donation."
+          },
+          {
+            "step": "4",
+            "title": "Submit the donation",
+            "description": "Select Submit Donation. We will review the documents and include them in the Macedonian text corpus."
+          }
+        ]
+      },
+      "checkText": {
+        "title": "Check text",
+        "videoUrl": "https://www.youtube.com/watch?v=Rw3VEbMVNss",
+        "videoEmbed": "https://www.youtube.com/embed/Rw3VEbMVNss",
+        "steps": [
+          {
+            "step": "1",
+            "title": "Open the checking page",
+            "description": "Go to the Check Text page and start a review. You will receive several pages from a scanned document that the system has read automatically."
+          },
+          {
+            "step": "2",
+            "title": "Compare the text with the page",
+            "description": "For each page, compare the recognized text with the original image. Pay attention to names, numbers, similar-looking letters, and punctuation."
+          },
+          {
+            "step": "3",
+            "title": "Correct the errors",
+            "description": "Edit words the system read incorrectly. Accurate corrections improve the corpus."
+          },
+          {
+            "step": "4",
+            "title": "Submit the review",
+            "description": "After checking every assigned page, select Finish. You earn one point for each checked page."
+          }
+        ]
+      }
+    },
+    "profileCopy": {
+      "checkingSession": "Checking session…",
+      "sessionExpired": "Your session expired. Sign in again.",
+      "nav": {
+        "personal": "Personal information",
+        "organizations": "Organizations",
+        "groups": "Groups",
+        "donations": "Donations"
+      },
+      "underConstruction": "Under construction."
+    },
+    "personalDataCopy": {
+      "pictureHeading": "Profile picture",
+      "connectedHeading": "Connected accounts",
+      "accountHeading": "Your information",
+      "pointsHeading": "Points",
+      "changeAvatar": "Change",
+      "fields": {
+        "email": "Email",
+        "username": "Username",
+        "firstName": "First name",
+        "lastName": "Last name",
+        "municipality": "Municipality"
+      },
+      "empty": "-",
+      "municipalityPlaceholder": "Select a municipality",
+      "municipalitySave": "Save",
+      "municipalitySaved": "Municipality saved.",
+      "points": {
+        "total": "Total points",
+        "pending": "Points awaiting approval",
+        "audio": "Audio",
+        "handwritten": "Handwriting",
+        "ocr": "Scanned documents",
+        "scanned_text": "Scanned document corrections",
+        "raw_text": "Digital texts",
+        "review": "Reviews"
+      },
+      "heatmap": {
+        "heading": "Activity",
+        "currentStreak": "Current streak",
+        "daysWord": "{n, plural, =1 {day} other {days}}",
+        "contributions": "{nText} {n, plural, =1 {contribution} other {contributions}}",
+        "tooltip": "{date}, {countText} {count, plural, =1 {donation} other {donations}}",
+        "monthTotal": "{nText} {n, plural, =1 {donation} other {donations}} this month",
+        "prevMonth": "Previous month",
+        "nextMonth": "Next month",
+        "months": [
+          "January",
+          "February",
+          "March",
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September",
+          "October",
+          "November",
+          "December"
+        ],
+        "weekdays": [
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri",
+          "Sat",
+          "Sun"
+        ]
+      }
+    },
+    "userInfoCopy": {
+      "greeting": "Welcome, {firstName}!",
+      "addEmail": "Add email",
+      "setPassword": "Set password",
+      "changePassword": "Change password",
+      "changeUsername": "Change username",
+      "connectedAccounts": "Connected accounts",
+      "changeAvatar": "Change profile picture",
+      "avatarAlt": "{hasName, select, yes {Profile picture of {username}} other {User profile picture}}",
+      "pointsTotalLabel": "Total",
+      "pointsPendingLabel": "Donation points awaiting approval"
+    },
+    "accountDialogsCopy": {
+      "cancel": "Cancel",
+      "save": "Save",
+      "changePassword": {
+        "title": "Change password",
+        "oldPasswordLabel": "Current password",
+        "newPasswordLabel": "New password",
+        "confirmPasswordLabel": "Confirm new password",
+        "logoutNote": "You will be signed out after changing your password.",
+        "success": "Password changed successfully."
+      },
+      "setPassword": {
+        "title": "Set password",
+        "intro": "Setting a password lets you sign in with email and password as well as OAuth.",
+        "newPasswordLabel": "New password",
+        "confirmPasswordLabel": "Confirm password",
+        "success": "Password set successfully.",
+        "errors": {
+          "emailRequired": "Add an email to your account before setting a password.",
+          "alreadySet": "You already have a password. Use Change password instead.",
+          "generic": "Could not set the password."
+        }
+      },
+      "changeUsername": {
+        "title": "Change username",
+        "newUsernameLabel": "New username",
+        "success": "Username changed successfully."
+      },
+      "uploadAvatar": {
+        "title": "Profile picture",
+        "intro": "Choose a JPG or PNG image (maximum 5 MB).",
+        "cropHint": "Drag to position the image and zoom to select the area.",
+        "choose": "Choose image",
+        "change": "Choose another image",
+        "zoomLabel": "Zoom",
+        "remove": "Remove image",
+        "uploading": "Uploading…",
+        "success": "Profile picture saved.",
+        "removed": "Profile picture removed."
+      }
+    },
+    "connectedAccountsCopy": {
+      "title": "Connected accounts",
+      "close": "Close",
+      "connect": "Connect",
+      "disconnect": "Remove",
+      "linked": "Connected",
+      "notLinked": "Not connected",
+      "comingSoon": "Coming soon",
+      "lastLoginTooltip": "You cannot remove your last sign-in method.",
+      "googleLinked": "Google is connected to your profile.",
+      "facebookLinked": "Facebook is connected to your profile.",
+      "googleLinkedElsewhere": "This Google account is connected to another user.",
+      "googleAlreadyLinked": "This Google account is already connected to your profile.",
+      "facebookLinkedElsewhere": "This Facebook account is connected to another user.",
+      "facebookAlreadyLinked": "This Facebook account is already connected to your profile.",
+      "facebookLinkFailed": "Could not connect Facebook.",
+      "unlinked": "The account was disconnected.",
+      "lastLoginMethod": "You cannot remove your last sign-in method. Set a password or connect another account first.",
+      "googleUnavailable": "Google is unavailable."
+    },
+    "submissionsCopy": {
+      "heading": "Your donations",
+      "pickType": "Select a donation type:",
+      "tabs": {
+        "all": "All",
+        "audio": "Audio",
+        "handwritten": "Handwriting",
+        "ocr": "Scanned documents",
+        "raw_text": "Donated digital texts",
+        "scanned_checks": "Scanned document corrections"
+      },
+      "loading": "Loading...",
+      "retry": "Try again",
+      "empty": "There are no donations to display."
+    },
+    "submissionStatusCopy": {
+      "review": {
+        "PENDING": "Pending",
+        "ACCEPTED": "Accepted",
+        "REJECTED": "Rejected"
+      },
+      "ocr": {
+        "PROCESSING": "Scanning",
+        "READY": "Ready for review",
+        "EDITED": "Edited",
+        "COMPLETED": "Completed",
+        "FAILED": "Failed",
+        "CANCELLED": "Cancelled"
+      },
+      "scannedChecks": {
+        "ACTIVE": "In progress",
+        "SUBMITTED": "Submitted",
+        "EXPIRED": "Expired",
+        "CANCELLED": "Cancelled"
+      }
+    },
+    "submissionItemCopy": {
+      "ocrTitle": "Scanned donation {n}",
+      "rawTextTitle": "Personal donation {n}",
+      "checkTitle": "Check {n}",
+      "pages": "{n} {n, select, 1 {page} other {pages}}",
+      "points": "{n} {n, select, 1 {point} other {points}}",
+      "characters": "{n} {n, select, 1 {character} other {characters}}",
+      "durationSuffix": " · {seconds}s",
+      "editUntil": "Editable until: {date}",
+      "expiresOn": "Expires: {date}",
+      "deadline": "Deadline: {date}",
+      "ocrHints": {
+        "resume": "Continue editing before the deadline.",
+        "editExpired": "The editing period for this document has expired.",
+        "expired": "The document is no longer available for download.",
+        "completed": "The download is available for a limited time after completion.",
+        "unavailable": "This session cannot be resumed."
+      },
+      "more": "More",
+      "resume": "Continue",
+      "download": "Download",
+      "downloading": "Downloading...",
+      "expiredBadge": "Expired",
+      "delete": "Delete",
+      "deleting": "Deleting…",
+      "deleteSuccess": "Donation deleted.",
+      "deleteDialog": {
+        "title": "Delete donation",
+        "message": "Are you sure? This action is permanent and cannot be undone.",
+        "cancel": "Cancel",
+        "confirm": "Delete"
+      }
+    },
+    "submissionDetailsCopy": {
+      "titles": {
+        "audio": "Audio donation",
+        "handwritten": "Handwriting donation",
+        "ocr": "Scanned donation",
+        "raw_text": "Personal text",
+        "scanned_checks": "Scanned document review"
+      },
+      "fallbackTitle": "Donation details",
+      "close": "Close",
+      "fields": {
+        "status": "Status",
+        "dialect": "Dialect",
+        "duration": "Duration",
+        "characters": "Characters",
+        "points": "Points",
+        "created": "Created",
+        "updated": "Updated",
+        "completed": "Completed",
+        "files": "Files",
+        "images": "Images",
+        "pages": "Pages",
+        "totalSize": "Total size",
+        "document": "Document",
+        "startedAt": "Started",
+        "submittedAt": "Submitted",
+        "downloadUntil": "Download available until",
+        "editUntil": "Editable until",
+        "download": "Download",
+        "reservedPages": "Reserved pages",
+        "rejectionReason": "Rejection reason",
+        "sourceText": "Source text",
+        "transcribedText": "Transcribed/source text"
+      },
+      "audio": {
+        "loading": "Loading recording…",
+        "durationSeconds": "{seconds} sec."
+      },
+      "rawText": {
+        "noFiles": "No files attached.",
+        "download": "Download",
+        "downloading": "Downloading…"
+      },
+      "handwriting": {
+        "noImages": "No images attached.",
+        "imageAlt": "Image {n}"
+      },
+      "ocrHints": {
+        "PROCESSING": "The document is still being processed.",
+        "READY": "Ready for review. Select Continue to begin.",
+        "EDITED": "You have unsaved changes in the viewer.",
+        "COMPLETED": "The document is ready to download.",
+        "FAILED": "Processing failed. Try uploading the document again.",
+        "CANCELLED": "The session was cancelled."
+      },
+      "ocrDownloadNote": "Use the Download button in the list to download the finished PDF.",
+      "scannedCheckHints": {
+        "ACTIVE": "The review is in progress. Open the session to continue.",
+        "SUBMITTED": "The review is complete. Points have been awarded.",
+        "EXPIRED": "The session expired without being submitted.",
+        "CANCELLED": "Cancelled before submission."
+      }
+    },
+    "reviewCopy": {
+      "title": "Review donations",
+      "intro": "Help us review community donations. For each review, you earn 35% of the donation's points.",
+      "authRequired": "Donation review is available only to signed-in users. Sign in or register to begin.",
+      "login": "Sign in",
+      "register": "Registration",
+      "pickType": "What would you like to review?",
+      "types": {
+        "audio": "Audio",
+        "handwritten": "Handwriting",
+        "raw_text": "Text"
+      },
+      "loading": "Loading…",
+      "noMore": "There are no more donations to review right now. Check back soon!",
+      "mediaLoading": "Loading content…",
+      "sourceHeading": "Text",
+      "donorAudioHeading": "Recording",
+      "donorTextHeading": "Entered text",
+      "imagesHeading": "Handwriting",
+      "imageItem": "Handwriting sample {n}",
+      "filesHeading": "Document",
+      "sourceFileHeading": "Source text",
+      "documentName": "Document{ext}",
+      "openFile": "Open",
+      "openInNewTab": "Open in a new tab",
+      "previewUnavailable": "Preview is not available for this format.",
+      "previewMobilePdf": "PDF preview is not available on mobile devices.",
+      "questionsHeading": "Questions",
+      "yes": "Yes",
+      "no": "No",
+      "submit": "Submit review",
+      "submitting": "Sending…",
+      "answerAll": "Answer all questions.",
+      "prospectivePoints": "+{n} {n, select, 1 {point} other {points}} for reviewing",
+      "thanks": "Thank you! Your review has been saved.",
+      "thanksAlreadyDecided": "The community had already completed this donation's review, but your points were saved. Thank you!",
+      "donorAnonymous": "This donation was made by an anonymous user.",
+      "donorRegistered": "This donation was made by a registered user.",
+      "rateLimited": "You have reached the donation review limit. Take a short break and continue later. Thank you for contributing!",
+      "questions": {
+        "common": [
+          {
+            "id": "macedonian",
+            "label": "Is the content in Macedonian?"
+          },
+          {
+            "id": "contains_nsfw",
+            "label": "Does this donation contain offensive or inappropriate content?"
+          }
+        ],
+        "audio": [
+          {
+            "id": "matches_text",
+            "label": "Does the recording match the text?"
+          },
+          {
+            "id": "good_quality",
+            "label": "Is the recording quality good (clear and understandable)?"
+          }
+        ],
+        "handwritten": [
+          {
+            "id": "matches_source",
+            "label": "Does the entered text match the handwriting or source?"
+          },
+          {
+            "id": "legible",
+            "label": "Is the image legible and clear?"
+          }
+        ],
+        "raw_text": [
+          {
+            "id": "legible",
+            "label": "Is the document legible?"
+          },
+          {
+            "id": "genuine",
+            "label": "Is this a genuine text document (not spam or irrelevant content)?"
+          }
+        ]
+      },
+      "informationalQuestions": {
+        "raw_text": [
+          {
+            "id": "contains_personal_data",
+            "label": "Does the text contain personal data, such as a national identification number?"
+          }
+        ]
+      }
+    },
+    "reviewQuestionsFor": "__DERIVED_FUNCTION__:reviewQuestionsFor",
+    "passwordRules": [
+      "The password must contain at least 8 characters",
+      "It cannot consist only of numbers",
+      "It should not be too similar to your personal information"
+    ],
+    "usernameRules": [
+      "The username must be between 3 and 48 characters",
+      "Letters, numbers, a period (.), underscore (_), and hyphen (-) are allowed",
+      "Spaces are not allowed",
+      "It cannot begin or end with a period, underscore, or hyphen"
+    ]
+  }
+}

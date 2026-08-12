@@ -1,0 +1,22 @@
+# systemd unit for the OCR engine. Install:
+#   sudo cp deploy/ocr-api.service /etc/systemd/system/ocr-api.service
+#   sudo systemctl daemon-reload && sudo systemctl enable --now ocr-api
+# Adjust User / paths / the python interpreter to match the host.
+[Unit]
+Description=Vezilka OCR engine (FastAPI)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=stefan.trajanovski
+WorkingDirectory=/home/stefan.trajanovski/ocr-api
+EnvironmentFile=/home/stefan.trajanovski/ocr-api/.env
+# Reuses the dots.ocr venv (has torch/doctr/dots_ocr). Point at a dedicated
+# venv if you build one per requirements.txt.
+ExecStart=/home/stefan.trajanovski/dots.ocr/.venv/bin/python -m uvicorn app.main:app --host 0.0.0.0 --port 8080
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

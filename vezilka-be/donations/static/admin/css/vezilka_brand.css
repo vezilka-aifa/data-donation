@@ -1,0 +1,106 @@
+/*
+ * Vezilka admin brand layer.
+ *
+ * Loads the same web fonts as the user-facing FE (vezilka-fe/app/globals.css)
+ * — Playfair Display for headings (display register) + Source Sans 3 for
+ * body — and applies them on top of the django-unfold shell. Color tokens
+ * come from UNFOLD["COLORS"] in settings.py, so this file deliberately
+ * stays focused on typography and a couple of presentation tweaks that
+ * make the dashboard feel like part of the Vezilka product.
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap");
+
+:root {
+  --vezilka-font-display: "Playfair Display", Georgia, serif;
+  --vezilka-font-body: "Source Sans 3", system-ui, -apple-system, sans-serif;
+  --vezilka-card-shadow: 0 4px 24px -4px rgba(38, 32, 27, 0.08);
+  --vezilka-card-shadow-dark: 0 4px 24px -4px rgba(0, 0, 0, 0.45);
+  --vezilka-accent: #e7a83a; /* hsl(40 75% 52%) — FE accent gold */
+}
+
+html,
+body,
+.text-font-default-light,
+.text-font-default-dark {
+  font-family: var(--vezilka-font-body);
+  font-feature-settings: "ss01" on, "cv11" on;
+}
+
+/* Headings — only on the dashboard + login screen, kept restrained
+ * everywhere else so changelist column headers stay tidy. */
+#content h1,
+#content > .dashboard h1,
+#content > .dashboard h2,
+.login #content h1,
+.vezilka-card h2 {
+  font-family: var(--vezilka-font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Dashboard widget cards — soft shadow + warm border to match the FE
+ * card-shadow token. Unfold's default cards use plain borders; we add
+ * the shadow so widgets pop subtly above the warm background. */
+.vezilka-card {
+  box-shadow: var(--vezilka-card-shadow);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.dark .vezilka-card {
+  box-shadow: var(--vezilka-card-shadow-dark);
+}
+.vezilka-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 40px -8px rgba(160, 38, 38, 0.15);
+}
+
+/* Gold accent utility — used for the leaderboard #1 ribbon and the
+ * "release stale" warning state on the text-pool widget. */
+.vezilka-accent {
+  color: var(--vezilka-accent);
+}
+.vezilka-accent-bg {
+  background-color: var(--vezilka-accent);
+  color: #1b1612;
+}
+
+/* Subtle pill styling reused across the per-modality badges in
+ * AvailableText.donated_modalities_badges and the OCR status renderer. */
+.vezilka-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.vezilka-pill .material-symbols-outlined {
+  font-size: 0.9rem;
+}
+
+/* Inline progress bar — used by OCRSubmission.progress and the
+ * AudioSubmission duration mini-bar. */
+.vezilka-progress {
+  position: relative;
+  width: 7rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: rgba(160, 38, 38, 0.12);
+  overflow: hidden;
+}
+.vezilka-progress > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(
+    90deg,
+    hsl(0, 65%, 38%) 0%,
+    hsl(0, 55%, 28%) 100%
+  );
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+.dark .vezilka-progress {
+  background: rgba(243, 168, 168, 0.18);
+}

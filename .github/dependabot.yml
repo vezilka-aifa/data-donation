@@ -1,0 +1,85 @@
+# Track upgrades for base Docker images and language dependency manifests so
+# the patch pins in the Dockerfiles / compose files don't go stale. Per-issue
+# #31 - image tags are pinned to patch (e.g. python:3.12.13-slim) and bumped
+# by the PRs this config opens.
+#
+# Per-issue #213 - minor/patch bumps are grouped per-ecosystem into one PR
+# (review fatigue mitigation); major bumps are ignored entirely (they need a
+# human-authored PR with breaking-change vetting - see #47 lucide-react major
+# that slipped in unreviewed).
+version: 2
+updates:
+  # Backend Dockerfile (python:3.12.x-slim) + BE dev compose
+  - package-ecosystem: docker
+    directory: "/vezilka-be"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  # Frontend Dockerfile (node:20.x-alpine)
+  - package-ecosystem: docker
+    directory: "/vezilka-fe"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  # Root docker-compose.yml (postgres / redis / nginx)
+  - package-ecosystem: docker
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  # Python lockfile in the BE container
+  - package-ecosystem: pip
+    directory: "/vezilka-be"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  # FE package.json / package-lock.json
+  - package-ecosystem: npm
+    directory: "/vezilka-fe"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>
+    {% if status == 'confirm' %}Потврдете го откажувањето
+    {% elif status == 'success' %}Е-поштата е отстранета
+    {% elif status == 'stale' %}Линкот веќе не е валиден
+    {% elif status == 'expired' %}Линкот е истечен
+    {% else %}Невалиден линк
+    {% endif %}
+    - Везилка
+  </title>
+  <style>
+    body { margin:0; padding:0; background:#faf7f2; color:#2a1f1a;
+      font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,Cantarell,'Fira Sans','Droid Sans','Helvetica Neue',sans-serif; }
+    .wrap { max-width:560px; margin:80px auto; padding:32px; background:#ffffff;
+      border:1px solid #ebe2d4; border-radius:12px; }
+    h1 { font-size:22px; margin:0 0 16px 0; color:#2a1f1a; }
+    p { font-size:15px; line-height:24px; color:#3a2f2a; margin:0 0 16px 0; }
+    .ok { color:#1f6b3a; }
+    .err { color:#8a3a3a; }
+    a { color:#7a4a2a; }
+    .home { display:inline-block; margin-top:16px; padding:10px 18px;
+      background:#7a4a2a; color:#ffffff; border-radius:8px; text-decoration:none;
+      font-weight:600; }
+    .confirm-btn { display:inline-block; margin-top:8px; padding:12px 22px;
+      background:#8a3a3a; color:#ffffff; border:0; border-radius:8px;
+      cursor:pointer; font-weight:600; font-size:15px;
+      font-family:inherit; }
+    .confirm-btn:hover { background:#722f2f; }
+    .secondary { display:inline-block; margin-left:8px; padding:12px 22px;
+      background:#ffffff; color:#2a1f1a; border:1px solid #ebe2d4;
+      border-radius:8px; text-decoration:none; font-weight:600; font-size:15px; }
+    .email-line { font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+      background:#f5efe5; padding:2px 6px; border-radius:4px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    {% if status == 'confirm' %}
+      {# #72 - two-step flow. The emailed link lands here as a GET; the
+         user confirms via this form which POSTs back to the same URL.
+         The GET is purely a render - no mutation - so Outlook Safe
+         Links / Mimecast / Proofpoint / Gmail prefetch can no longer
+         trigger the cancel just by following the URL. The signed token
+         in the hidden input is the auth for the POST. #}
+      <h1>Потврдете го откажувањето</h1>
+      <p>Сте го отвориле линкот за откажување на е-поштата <span class="email-line">{{ email }}</span>.</p>
+      <p>Ако ова е ваша е-пошта и сакате да ја отстраните од сметката што ја искористи, кликнете на копчето подолу.</p>
+      <form method="post" action="">
+        <input type="hidden" name="token" value="{{ token }}" />
+        <button type="submit" class="confirm-btn">Потврди откажување</button>
+        <a class="secondary" href="https://doniraj.vezilka.ai/">Откажи</a>
+      </form>
+    {% elif status == 'success' %}
+      <h1 class="ok">Готово</h1>
+      <p>Вашата е-пошта е отстранета од сметката што ја искористи. Корисникот сè уште може да пристапи преку Facebook, но повеќе нема да добива пораки на оваа е-адреса.</p>
+      <a class="home" href="https://doniraj.vezilka.ai/">Назад на Везилка</a>
+    {% elif status == 'stale' %}
+      <h1>Линкот веќе не е валиден</h1>
+      <p>Е-поштата на корисникот е променета во меѓувреме. Не е потребно дополнително дејство.</p>
+      <a class="home" href="https://doniraj.vezilka.ai/">Назад на Везилка</a>
+    {% elif status == 'expired' %}
+      <h1 class="err">Линкот е истечен</h1>
+      <p>Овој линк за откажување важеше 90 дена и веќе не може да се искористи. Ако сè уште добивате нежелени пораки, контактирајте нè.</p>
+      <a class="home" href="https://doniraj.vezilka.ai/">Назад на Везилка</a>
+    {% else %}
+      <h1 class="err">Невалиден линк</h1>
+      <p>Линкот не е валиден или е во погрешен формат.</p>
+      <a class="home" href="https://doniraj.vezilka.ai/">Назад на Везилка</a>
+    {% endif %}
+  </div>
+</body>
+</html>

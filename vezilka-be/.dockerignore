@@ -1,0 +1,60 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+id_rsa*
+
+# Git and editor metadata
+.git
+.gitignore
+.DS_Store
+.idea/
+.vscode/
+AGENTS.md
+**/AGENTS.md
+
+# Python local/runtime artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+venv/
+.venv/
+env/
+ENV/
+*.egg-info/
+build/
+dist/
+
+# Local logs, emails, and process files
+logs/
+*.log
+celerybeat-schedule
+celerybeat.pid
+*.pid
+
+# User uploads and generated media
+media/
+audio_submissions/
+handwritten_submissions/
+staticfiles/
+
+# Local database/cache dumps
+db.sqlite3
+db.sqlite3-journal
+dump.rdb
+*.rdb
+
+# Docker/runtime files that should not be embedded in the image
+docker-compose*.yml
+.dockerignore

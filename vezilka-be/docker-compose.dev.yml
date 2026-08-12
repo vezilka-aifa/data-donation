@@ -1,0 +1,133 @@
+# DEV ONLY - do not run on the production host.
+# The production stack lives in the root `docker-compose.yml` and only
+# publishes nginx :80. This file is a convenience for backend-only
+# iteration that mounts the source as a bind volume and runs runserver.
+# Host ports are bound to 127.0.0.1 so a dev exec on a shared host
+# doesn't expose the DB / web service to the LAN. `DB_PASSWORD` is now
+# mandatory (no `postgres` fallback) - see `.env.example`.
+
+services:
+  web:
+    build: .
+    container_name: vezilka-backend
+    # Route the command through docker-entrypoint.sh so the wait-for-postgres
+    # loop runs before runserver binds. The entrypoint also handles
+    # migrate + collectstatic when RUN_DJANGO_BOOTSTRAP=1. Before #131 the
+    # `command:` here ran migrate inline and bypassed the entrypoint, which
+    # 500'd on slower hosts when web came up before postgres was actually
+    # accepting connections.
+    command: python manage.py runserver 0.0.0.0:8000
+    env_file:
+      - .env
+    environment:
+      DB_NAME: ${DB_NAME:-vezilka_data_donations}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD must be set in .env (no fallback)}
+      DB_HOST: postgres_db
+      DB_PORT: 5432
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+      # ONLY the web container runs migrate + collectstatic - see
+      # docker-entrypoint.sh and root compose for the same invariant.
+      RUN_DJANGO_BOOTSTRAP: "1"
+      # No nginx in the BE-only dev stack, so media views must stream the
+      # bytes themselves rather than emit X-Accel-Redirect (#101). The prod
+      # stack (root compose) leaves this on - nginx serves the internal
+      # /protected-media/ location.
+      USE_X_ACCEL_REDIRECT: "0"
+    volumes:
+      - .:/app
+    ports:
+      - "127.0.0.1:8000:8000"
+    # #140 - explicit healthcheck (mirrors the image-level HEALTHCHECK in
+    # Dockerfile) so `docker compose ps` shows the same green / red signal
+    # the root compose stack relies on for `depends_on: service_healthy`.
+    # The image's healthcheck is inherited by default for `web` here, but
+    # making it explicit a) documents the contract at the compose layer
+    # and b) means a future Dockerfile change can't silently drop it
+    # under the dev stack.
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/health/"]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    depends_on:
+      postgres_db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - vezilka_network
+
+  celery_worker:
+    build: .
+    container_name: vezilka-celery-worker
+    command: celery -A vezilka_data_donations worker -l info
+    # The shared backend image declares an image-level HEALTHCHECK that
+    # hits :8000/api/health/. Celery doesn't bind 8000, so leaving the
+    # inherited check in place would make the worker show `unhealthy`
+    # forever. Disable here; the worker's readiness is observable via
+    # `celery -A vezilka_data_donations inspect ping`.
+    healthcheck:
+      disable: true
+    env_file:
+      - .env
+    environment:
+      DB_NAME: ${DB_NAME:-vezilka_data_donations}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD must be set in .env (no fallback)}
+      DB_HOST: postgres_db
+      DB_PORT: 5432
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+      # Defense in depth (#131): explicitly override any RUN_DJANGO_BOOTSTRAP=1
+      # that might leak in from .env. Concurrent migrate from web AND celery
+      # races on Postgres locks and can deadlock on non-trivial migrations.
+      RUN_DJANGO_BOOTSTRAP: "0"
+    volumes:
+      - .:/app
+    depends_on:
+      postgres_db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - vezilka_network
+
+  postgres_db:
+    image: postgres:17.9-alpine
+    container_name: vezilka-postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME:-vezilka_data_donations}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD must be set in .env (no fallback)}
+    ports:
+      - "127.0.0.1:9876:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-vezilka_data_donations}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - vezilka_network
+
+  redis:
+    image: redis:7.4.9-alpine
+    container_name: vezilka-redis
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - vezilka_network
+
+volumes:
+  postgres_data:
+
+networks:
+  vezilka_network:
+    driver: bridge

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="mk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="x-apple-disable-message-reformatting" />
+    <title>Добредојдовте на Везилка</title>
+  </head>
+  <body style="margin:0;padding:0;background-color:#faf7f2;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,Cantarell,'Fira Sans','Droid Sans','Helvetica Neue',sans-serif;color:#2a1f1a;">
+    <div style="display:none;overflow:hidden;line-height:1px;opacity:0;max-height:0;max-width:0">
+      Добредојдовте на Везилка - потврда на е-пошта
+    </div>
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color:#faf7f2;padding:32px 0;">
+      <tr>
+        <td align="center">
+          <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="560" style="background-color:#ffffff;border-radius:12px;border:1px solid #ebe2d4;max-width:560px;width:100%;">
+            <tr>
+              <td style="padding:32px;">
+                <div style="text-align:center;margin-bottom:24px;">
+                  <img src="https://doniraj.vezilka.ai/images/vezilka-logo-v2.png" alt="Везилка" width="56" height="56" style="display:block;margin:0 auto;" />
+                  <p style="font-size:20px;font-weight:700;color:#7a4a2a;margin:12px 0 0 0;letter-spacing:0.5px;">Везилка</p>
+                </div>
+
+                <h1 style="font-size:22px;font-weight:700;color:#2a1f1a;margin:0 0 16px 0;">
+                  Здраво{% if first_name %} {{ first_name }}{% endif %}!
+                </h1>
+
+                <p style="font-size:15px;line-height:24px;color:#3a2f2a;margin:0 0 16px 0;">
+                  Некој ја искористи оваа е-пошта за да се регистрира на
+                  <a href="https://doniraj.vezilka.ai/" style="color:#7a4a2a;">Везилка</a> -
+                  заедницата која го чува и негува македонскиот јазик преку донирани
+                  текстови, ракописи и аудио снимки.
+                </p>
+
+                <p style="font-size:15px;line-height:24px;color:#3a2f2a;margin:0 0 16px 0;">
+                  Ако вие сте се регистрирале, добредојдовте! Може слободно да го
+                  игнорирате овој мејл.
+                </p>
+
+                <p style="font-size:15px;line-height:24px;color:#3a2f2a;margin:0 0 16px 0;">
+                  Ако <strong>НЕ</strong> сте вие, кликнете на копчето подолу за да ја
+                  отстраните вашата е-пошта од таа сметка:
+                </p>
+
+                <div style="text-align:center;margin:28px 0;">
+                  <a href="{% autoescape off %}{{ cancel_url }}{% endautoescape %}" style="background-color:#7a4a2a;color:#ffffff;border-radius:8px;padding:12px 24px;font-weight:600;text-decoration:none;display:inline-block;">
+                    Ова не сум јас - отстрани ја мојата е-пошта
+                  </a>
+                </div>
+
+                <p style="font-size:13px;line-height:20px;color:#6a5a4a;word-break:break-all;margin:0 0 16px 0;">
+                  <a href="{% autoescape off %}{{ cancel_url }}{% endautoescape %}" style="color:#7a4a2a;">{% autoescape off %}{{ cancel_url }}{% endautoescape %}</a>
+                </p>
+
+                <p style="font-size:13px;line-height:20px;color:#6a5a4a;margin:0;">
+                  Линкот важи 90 дена. По кликнувањето, корисникот сè уште ќе има
+                  пристап до Везилка преку Facebook, но повеќе нема да добива пораки
+                  на оваа е-адреса.
+                </p>
+
+                <hr style="border:0;border-top:1px solid #ebe2d4;margin:32px 0;" />
+
+                <p style="font-size:12px;color:#8a7a6a;text-align:center;line-height:18px;margin:0;">
+                  Ова е автоматска порака од Везилка. Ако не сте побарале ова дејство,
+                  можете слободно да го игнорирате овој мејл.
+                </p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
