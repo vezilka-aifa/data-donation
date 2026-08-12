@@ -531,7 +531,7 @@ this. They are harmless if you do not use it, and useful if you do.
 
 ## Author
 
-Vezilka was designed and built by **Stefan Trajanovski**, the sole developer on
+Vezilka Donations was designed and built by **Stefan Trajanovski**, the sole developer on
 the project. Backend, frontend, OCR pipeline, infrastructure and deployment are
 all his work.
 
