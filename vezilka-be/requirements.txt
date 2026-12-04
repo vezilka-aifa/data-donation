@@ -1,5 +1,5 @@
 Django>=5.0,<6.1
-django-unfold>=0.70,<1.0
+django-unfold>=0.104.0,<1.0
 djangorestframework>=3.14,<4.0
 djangorestframework-simplejwt>=5.3,<6.0
 django-cors-headers>=4.3,<5.0
