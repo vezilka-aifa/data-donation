@@ -20,4 +20,4 @@ python-bidi>=0.4,<1.0
 # models in the wheel (no runtime download) and, unlike langid, separates
 # Macedonian from Serbian/Bulgarian/Russian. Lazily imported + built with a
 # curated language subset in donations/language_detect.py.
-lingua-language-detector>=2.0,<3.0
+lingua-language-detector>=2.2.0,<3.0
